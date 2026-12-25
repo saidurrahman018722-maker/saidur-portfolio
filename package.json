@@ -1,0 +1,10 @@
+{
+  "name": "saidur-portfolio",
+  "version": "1.0.0",
+  "description": "Personal portfolio website for Saidur Rahman (saidur.dev) — Full-Stack & AI Systems Engineer",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs"
+  }
+}

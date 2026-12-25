@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>saidur.dev — Saidur Rahman | Full-Stack &amp; AI Systems Engineer</title>
+  <meta name="description" content="Portfolio of Saidur Rahman — Full-Stack &amp; AI Systems Engineer building real-time messaging platforms, distributed Kafka microservices, fintech engines, and computer vision web apps." />
+  <meta name="theme-color" content="#10110f" />
+  <meta property="og:title" content="saidur.dev — Full-Stack &amp; AI Systems Engineer" />
+  <meta property="og:description" content="Real systems. Real products. A real builder. Selected case studies across real-time apps, Kafka microservices, fintech APIs, and AI/ML." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2310110f'/%3E%3Cpath d='M32 10l5.4 16.6L54 32l-16.6 5.4L32 54l-5.4-16.6L10 32l16.6-5.4z' fill='%23c7ff3e'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@500,600,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Quicksand:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to main content</a>
+
+  <!-- Acid-lime route transition curtain -->
+  <div id="curtain" class="curtain" aria-hidden="true">
+    <div class="curtain__inner">
+      <div class="curtain__mark">
+        <span class="wordmark wordmark--ink">saidur<span class="wordmark__dot">.</span><span class="wordmark__ext">dev</span></span>
+      </div>
+      <div class="curtain__bar">
+        <div class="curtain__progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed vertical architectural rails matching jab.dev -->
+  <div class="rails" aria-hidden="true"></div>
+
+  <!-- Sticky pill-morphing top header -->
+  <header id="site-header" class="top" role="banner"></header>
+
+  <!-- Main SPA view mount -->
+  <main id="app" tabindex="-1"></main>
+
+  <!-- Persistent editorial footer -->
+  <footer id="site-footer" class="footer x"></footer>
+
+  <!-- Full-screen menu overlay -->
+  <div id="menu-overlay" class="menu-overlay" role="dialog" aria-modal="true" aria-label="Site menu" hidden></div>
+
+  <!-- Interactive avatar dialog -->
+  <div id="avatar-modal" class="avatar-modal" role="dialog" aria-modal="true" aria-label="About Saidur avatar" hidden></div>
+
+  <!-- Case study screenshot lightbox -->
+  <div id="lightbox-modal" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden></div>
+
+  <!-- Clipboard / status toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
