@@ -2,7 +2,7 @@ import { PROFILE } from '../data/profile.js';
 import { CAPABILITIES } from '../data/capabilities.js';
 import { PROJECTS, PROJECT_CATEGORIES, countProjectsByCategory } from '../data/projects.js';
 import { LABS } from '../data/labs.js';
-import { glyph, renderHeroGlyph, renderGlyphInline, renderGlyphTitle, renderStamp, escapeHtml } from '../components/glyphs.js';
+import { glyph, renderHeroGlyph, renderGlyphInline, renderGlyphTitle, renderStamp, renderVoxelProp, escapeHtml } from '../components/glyphs.js';
 import { renderCover, renderLabPreview } from '../components/visuals.js';
 
 const scrambleYear = (el, targetYear) => {
@@ -128,39 +128,30 @@ export const renderHome = () => {
     </section>
 
     <!-- 3. Scroll-Pinned Kinetic Statement (Ink <-> Lime Inversion) -->
-    <section id="statement" class="statement x" data-theme="ink">
-      <div class="statement__sticky">
-        <div class="voxel-prop voxel-prop--terminal" data-parallax="0.16">${glyph('voxelTerminal')}</div>
-        <div class="voxel-prop voxel-prop--bolt" data-parallax="-0.22">${glyph('voxelBolt')}</div>
-        <div class="voxel-prop voxel-prop--brackets" data-parallax="0.12">${glyph('voxelBrackets')}</div>
-        <div class="statement__inner">
-          <div class="statement__kicker">
-            <span class="status-dot" style="background:var(--kacc)"></span>
-            Engineering Philosophy
-          </div>
-          <p class="statement__text" id="statement-words">
-            <span class="statement__word">I</span>
-            <span class="statement__word">build</span>
-            <span class="statement__word">what</span>
-            <span class="statement__word">I</span>
-            <span class="statement__word">notice,</span>
-            <span class="statement__glyph">${glyph('starburst')}</span>
-            <span class="statement__word">architect</span>
-            <span class="statement__word">systems</span>
-            <span class="statement__word">that</span>
-            <span class="statement__word">scale,</span>
-            <span class="statement__word">and</span>
-            <span class="statement__word">ship</span>
-            <span class="statement__word">work</span>
-            <span class="statement__word">that</span>
-            <span class="statement__word">holds</span>
-            <span class="statement__word">up</span>
-            <span class="statement__word">in</span>
-            <span class="statement__word">production.</span>
-          </p>
-          <div class="statement__progress" aria-hidden="true">
-            <div class="statement__progress-fill" id="statement-fill"></div>
-          </div>
+    <section id="statement" class="sec statement x">
+      <div class="kt" data-theme="ink">
+        <div class="k-fx" data-fx="burst" style="color:#c7ff3e" aria-hidden="true"><svg viewBox="0 0 100 100" focusable="false" aria-hidden="true"><use href="#g-burst" /></svg></div>
+        <div class="k-fx" data-fx="spark" style="color:#10110f" aria-hidden="true"><svg viewBox="0 0 100 100" focusable="false" aria-hidden="true"><use href="#g-spark" /></svg></div>
+        <div class="k-fx" data-fx="pinwheel" style="color:#c7ff3e" aria-hidden="true"><svg viewBox="0 0 100 100" focusable="false" aria-hidden="true"><use href="#g-pinwheel" /></svg></div>
+        <div class="k-iris" aria-hidden="true"></div>
+        <div class="k-vox" aria-hidden="true">
+          <div class="kv" data-b="-1" data-r="-12" data-depth="mid" style="left:16%;top:82%;--x:16%;--y:82%;--s:1.1;--r:-12">${renderVoxelProp('computer')}</div>
+          <div class="kv" data-b="-1" data-r="10" data-depth="far" style="left:84%;top:17%;--x:84%;--y:17%;--s:0.9;--r:10">${renderVoxelProp('code')}</div>
+          <div class="kv" data-b="1" data-r="-8" data-depth="near" style="left:80%;top:83%;--x:80%;--y:83%;--s:1.0;--r:-8">${renderVoxelProp('cursor')}</div>
+          <div class="kv" data-b="1" data-r="12" data-depth="far" style="left:18%;top:17%;--x:18%;--y:17%;--s:0.8;--r:12">${renderVoxelProp('sparkle')}</div>
+          <div class="kv" data-b="2" data-r="-14" data-depth="mid" style="left:22%;top:83%;--x:22%;--y:83%;--s:1.1;--r:-14">${renderVoxelProp('bolt')}</div>
+          <div class="kv" data-b="3" data-r="8" data-depth="near" style="left:82%;top:83%;--x:82%;--y:83%;--s:1.0;--r:8">${renderVoxelProp('coffee')}</div>
+          <div class="kv" data-b="4" data-r="-10" data-depth="mid" style="left:16%;top:17%;--x:16%;--y:17%;--s:0.9;--r:-10">${renderVoxelProp('heart')}</div>
+          <div class="kv" data-b="6" data-r="14" data-depth="far" style="left:84%;top:17%;--x:84%;--y:17%;--s:0.9;--r:14">${renderVoxelProp('sparkle')}</div>
+          <div class="kv" data-b="6" data-r="-12" data-depth="mid" style="left:18%;top:83%;--x:18%;--y:83%;--s:0.9;--r:-12">${renderVoxelProp('cursor')}</div>
+          <div class="kv" data-b="8" data-r="-20" data-depth="near" style="left:82%;top:82%;--x:82%;--y:82%;--s:1.1;--r:-20">${renderVoxelProp('rocket')}</div>
+          <div class="kv" data-b="9" data-r="10" data-depth="far" style="left:16%;top:17%;--x:16%;--y:17%;--s:1.0;--r:10">${renderVoxelProp('bolt')}</div>
+          <div class="kv" data-b="9" data-r="-8" data-depth="mid" style="left:86%;top:83%;--x:86%;--y:83%;--s:0.8;--r:-8">${renderVoxelProp('sparkle')}</div>
+        </div>
+        <div class="quote">
+          <h2 id="statement-h" class="qx" aria-label="I build what I notice, fix what slows people down, and judge it by impact.">
+            <span><span class="w" data-k="i" aria-hidden="true"><span class="c">I</span></span> </span><span><span class="w" data-k="build" aria-hidden="true"><span class="c">b</span><span class="c">u</span><span class="c">i</span><span class="c">l</span><span class="c">d</span></span> </span><span><span class="w ac-sh" data-k="burst" aria-hidden="true"><svg class="gl spin" viewBox="0 0 100 100" focusable="false" aria-hidden="true"><use href="#g-burst" /></svg></span> </span><span><span class="w" data-k="what" aria-hidden="true"><span class="c">w</span><span class="c">h</span><span class="c">a</span><span class="c">t</span></span> </span><span><span class="w" data-k="i2" aria-hidden="true"><span class="c">I</span></span> </span><span><span class="w hl" data-k="notice" aria-hidden="true"><span class="c">n</span><span class="c">o</span><span class="c">t</span><span class="c">i</span><span class="c">c</span><span class="c">e</span><span class="c">,</span></span> </span><span><span class="w hl" data-k="fix" aria-hidden="true"><span class="c">f</span><span class="c">i</span><span class="c">x</span></span> </span><span><span class="w" data-k="what2" aria-hidden="true"><span class="c">w</span><span class="c">h</span><span class="c">a</span><span class="c">t</span></span> </span><span><span class="w ac-out" data-k="slows" aria-hidden="true"><span class="c">s</span><span class="c">l</span><span class="c">o</span><span class="c">w</span><span class="c">s</span></span> </span><span><span class="w ac-lav" data-k="people" aria-hidden="true"><span class="c">p</span><span class="c">e</span><span class="c">o</span><span class="c">p</span><span class="c">l</span><span class="c">e</span></span> </span><span><span class="w ac-lav" data-k="down" aria-hidden="true"><span class="c">d</span><span class="c">o</span><span class="c">w</span><span class="c">n</span><span class="c">,</span></span> </span><span><span class="w ac-sh" data-k="spark" aria-hidden="true"><svg class="gl spin" viewBox="0 0 100 100" focusable="false" aria-hidden="true"><use href="#g-spark" /></svg></span> </span><span><span class="w" data-k="and" aria-hidden="true"><span class="c">a</span><span class="c">n</span><span class="c">d</span></span> </span><span><span class="w ac-amb" data-k="judge" aria-hidden="true"><span class="c">j</span><span class="c">u</span><span class="c">d</span><span class="c">g</span><span class="c">e</span></span> </span><span><span class="w ac-sh" data-k="pinwheel" aria-hidden="true"><svg class="gl spin" viewBox="0 0 100 100" focusable="false" aria-hidden="true"><use href="#g-pinwheel" /></svg></span> </span><span><span class="w" data-k="it" aria-hidden="true"><span class="c">i</span><span class="c">t</span></span> </span><span><span class="w" data-k="by" aria-hidden="true"><span class="c">b</span><span class="c">y</span></span> </span><span><span class="w hl" data-k="impact" aria-hidden="true"><span class="c">i</span><span class="c">m</span><span class="c">p</span><span class="c">a</span><span class="c">c</span><span class="c">t</span><span class="c ac-dot">.</span></span></span>
+          </h2>
         </div>
       </div>
     </section>
@@ -492,39 +483,564 @@ export const renderHome = () => {
       cleanups.push(() => cancelAnimationFrame(rafId));
     }
 
-    // 2. Scroll-pinned kinetic statement (ink <-> lime inversion + word lighting + parallax)
+    // 2. Scroll-pinned kinetic statement (pure bidirectional timeline + mobile/reduced-motion modes)
     const statement = root.querySelector('#statement');
-    const words = Array.from(root.querySelectorAll('.statement__word'));
-    const fill = root.querySelector('#statement-fill');
-    const props = Array.from(root.querySelectorAll('[data-parallax]'));
+    const kt = statement?.querySelector('.kt');
+    const heroEl = root.querySelector('.hero');
+    const waveEl = root.querySelector('.wave');
 
-    const updateStatement = () => {
-      if (!statement) return;
-      const rect = statement.getBoundingClientRect();
-      const total = Math.max(1, statement.offsetHeight - window.innerHeight);
-      const progress = Math.max(0, Math.min(1, -rect.top / total));
-
-      // Flip from ink -> acid-lime between 32% and 78% scroll progress
-      const theme = progress >= 0.30 && progress <= 0.80 ? 'lime' : 'ink';
-      statement.dataset.theme = theme;
-
-      const litCount = Math.max(2, Math.round(progress * (words.length + 2)));
-      words.forEach((w, idx) => {
-        w.classList.toggle('is-lit', idx < litCount);
+    if (statement && kt) {
+      const wordNodes = Array.from(kt.querySelectorAll('.qx .w[data-k]'));
+      const wordMap = new Map();
+      const charMap = new Map();
+      wordNodes.forEach((el) => {
+        const key = el.dataset.k;
+        wordMap.set(key, el);
+        charMap.set(key, Array.from(el.querySelectorAll('.c')));
       });
 
-      if (fill) fill.style.transform = `scaleX(${progress.toFixed(3)})`;
-
-      props.forEach((el) => {
-        const factor = Number(el.dataset.parallax || 0);
-        const shift = (progress - 0.5) * 260 * factor;
-        el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) rotate(${(shift * 0.06).toFixed(1)}deg)`;
+      const fxMap = new Map();
+      kt.querySelectorAll('.k-fx[data-fx]').forEach((el) => {
+        fxMap.set(el.dataset.fx, el);
       });
-    };
+      const irisEl = kt.querySelector('.k-iris');
+      const voxEls = Array.from(kt.querySelectorAll('.kv'));
 
-    updateStatement();
-    window.addEventListener('scroll', updateStatement, { passive: true });
-    cleanups.push(() => window.removeEventListener('scroll', updateStatement));
+      const mqMobile = window.matchMedia('(max-width: 860px)');
+      const mqCoarse = window.matchMedia('(hover: none) and (pointer: coarse)');
+      const mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      const clamp01 = (v) => (v <= 0 ? 0 : v >= 1 ? 1 : v);
+      const seg = (val, a, b) => clamp01((val - a) / (b - a));
+      const lerp = (a, b, u) => a + (b - a) * u;
+      const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+      const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+      const easeInQuad = (x) => x * x;
+      const easeOutBack = (x) => {
+        const c1 = 1.70158;
+        const c3 = c1 + 1;
+        return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+      };
+
+      const VOX_SPANS = {
+        '-1': { inStart: 0, inEnd: 0, outStart: 2.1, outEnd: 2.55 },
+        '1': { inStart: 2.1, inEnd: 2.7, outStart: 4.1, outEnd: 4.55 },
+        '2': { inStart: 4.1, inEnd: 4.7, outStart: 6.1, outEnd: 6.55 },
+        '3': { inStart: 6.1, inEnd: 6.7, outStart: 7.3, outEnd: 7.75 },
+        '4': { inStart: 7.3, inEnd: 7.9, outStart: 10.1, outEnd: 10.55 },
+        '6': { inStart: 10.1, inEnd: 10.7, outStart: 13.6, outEnd: 14.05 },
+        '8': { inStart: 13.6, inEnd: 14.2, outStart: 14.8, outEnd: 15.25 },
+        '9': { inStart: 14.8, inEnd: 15.4, outStart: 16.7, outEnd: 17.15 },
+      };
+
+      let boxes = new Map();
+      let stageW = window.innerWidth;
+      let stageH = window.innerHeight;
+      let lastWinW = window.innerWidth;
+      let modeCleanup = null;
+
+      const resetInlineStyles = () => {
+        document.documentElement.classList.remove('kt-pinned');
+        kt.classList.remove('kt-on');
+        kt.dataset.theme = 'ink';
+        delete kt.dataset.focus;
+
+        if (heroEl) heroEl.style.opacity = '';
+        if (waveEl) waveEl.style.opacity = '';
+
+        wordNodes.forEach((el) => {
+          el.style.transform = '';
+          el.style.opacity = '';
+          el.style.transition = '';
+          el.style.transitionDelay = '';
+          delete el.dataset.cur;
+          const chars = charMap.get(el.dataset.k) || [];
+          chars.forEach((c) => {
+            c.style.transform = '';
+          });
+        });
+
+        fxMap.forEach((fx) => {
+          fx.style.visibility = '';
+          fx.style.transform = '';
+          fx.style.left = '';
+          fx.style.top = '';
+          fx.style.removeProperty('--fx-size');
+        });
+
+        if (irisEl) {
+          irisEl.style.visibility = '';
+          irisEl.style.transform = '';
+        }
+
+        voxEls.forEach((kv) => {
+          kv.style.visibility = '';
+          kv.style.transform = '';
+        });
+      };
+
+      const measure = () => {
+        if (!kt.classList.contains('kt-on')) return;
+        wordNodes.forEach((el) => {
+          el.style.transform = '';
+        });
+
+        const ktRect = kt.getBoundingClientRect();
+        stageW = ktRect.width || window.innerWidth;
+        stageH = ktRect.height || window.innerHeight;
+
+        const nextBoxes = new Map();
+        wordNodes.forEach((el) => {
+          const r = el.getBoundingClientRect();
+          nextBoxes.set(el.dataset.k, {
+            x: r.left - ktRect.left + r.width / 2,
+            y: r.top - ktRect.top + r.height / 2,
+            w: r.width,
+            h: r.height,
+          });
+        });
+        boxes = nextBoxes;
+      };
+
+      const fitScale = (keys) => {
+        let minX = Infinity;
+        let minY = Infinity;
+        let maxX = -Infinity;
+        let maxY = -Infinity;
+
+        keys.forEach((k) => {
+          const b = boxes.get(k);
+          if (!b) return;
+          minX = Math.min(minX, b.x - b.w / 2);
+          minY = Math.min(minY, b.y - b.h / 2);
+          maxX = Math.max(maxX, b.x + b.w / 2);
+          maxY = Math.max(maxY, b.y + b.h / 2);
+        });
+
+        if (!Number.isFinite(minX)) {
+          return { cx: stageW / 2, cy: stageH / 2, s: 1 };
+        }
+
+        const bw = Math.max(1, maxX - minX);
+        const bh = Math.max(1, maxY - minY);
+        const cx = (minX + maxX) / 2;
+        const cy = (minY + maxY) / 2;
+        const s = Math.min(2.6, Math.max(1.0, Math.min((stageW * 0.72) / bw, (stageH * 0.42) / bh)));
+        return { cx, cy, s };
+      };
+
+      const renderAtScroll = () => {
+        if (!kt.classList.contains('kt-on')) return;
+
+        const rect = statement.getBoundingClientRect();
+        const vh = window.innerHeight || stageH;
+        const waveH = waveEl ? waveEl.offsetHeight : 160;
+        const entryStart = vh * 0.5 + waveH * 0.5;
+        const entryP = clamp01((entryStart - rect.top) / Math.max(1, entryStart));
+
+        const totalTravel = Math.max(1, statement.offsetHeight - vh);
+        const rawP = -rect.top / totalTravel;
+        const p = clamp01(rawP);
+        const isPinned = rawP > 0 && rawP < 1;
+        document.documentElement.classList.toggle('kt-pinned', isPinned);
+
+        // Hero + Wave approach fade on desktop
+        const fadeP = clamp01((vh * 0.9 - rect.top) / Math.max(1, vh * 0.75));
+        const approachOpacity = fadeP > 0 ? (1 - fadeP).toFixed(3) : '';
+        if (heroEl) heroEl.style.opacity = approachOpacity;
+        if (waveEl) waveEl.style.opacity = approachOpacity;
+
+        const T = 18.9;
+        const t = p * T;
+
+        // Fresh pure state for every token on every frame
+        const state = new Map();
+        wordNodes.forEach((el) => {
+          state.set(el.dataset.k, { cY: 130, x: 0, y: 0, s: 1, r: 0, cur: false });
+        });
+
+        let theme = 'ink';
+        let focus = false;
+
+        if (rawP <= 0) {
+          // Pre-pin entry: "I build" zoomed at center, characters rise 130% -> 0%
+          focus = true;
+          const fit = fitScale(['i', 'build']);
+          const cY = lerp(130, 0, easeOutCubic(entryP));
+          ['i', 'build'].forEach((k) => {
+            const b = boxes.get(k);
+            const st = state.get(k);
+            if (!st) return;
+            st.cY = cY;
+            st.cur = true;
+            if (b) {
+              st.x = (stageW / 2 - fit.cx) + (b.x - fit.cx) * (fit.s - 1);
+              st.y = (stageH / 2 - fit.cy) + (b.y - fit.cy) * (fit.s - 1);
+              st.s = fit.s;
+            }
+          });
+        } else {
+          // Pinned timeline t in [0, 18.9]
+          const applyBig = (keys, t0) => {
+            if (t < t0) return;
+            const cY = lerp(130, 0, easeOutCubic(seg(t, t0, t0 + 0.55)));
+            const unzoom = t < t0 + 1.0 ? 0 : easeInOutCubic(seg(t, t0 + 1.0, t0 + 1.9));
+            const isActive = t < t0 + 1.9;
+            if (isActive) focus = true;
+            const fit = isActive ? fitScale(keys) : null;
+
+            keys.forEach((k) => {
+              const st = state.get(k);
+              if (!st) return;
+              st.cY = cY;
+              if (isActive && fit) {
+                st.cur = true;
+                const b = boxes.get(k);
+                const fullX = b ? (stageW / 2 - fit.cx) + (b.x - fit.cx) * (fit.s - 1) : 0;
+                const fullY = b ? (stageH / 2 - fit.cy) + (b.y - fit.cy) * (fit.s - 1) : 0;
+                st.x = lerp(fullX, 0, unzoom);
+                st.y = lerp(fullY, 0, unzoom);
+                st.s = lerp(fit.s, 1, unzoom);
+              }
+            });
+          };
+
+          const applySlide = (keys, t0, dir) => {
+            keys.forEach((k, idx) => {
+              const st = state.get(k);
+              if (!st) return;
+              const w0 = t0 + idx * 0.1;
+              if (t < w0) {
+                st.x = dir * 0.6 * stageW;
+                st.cY = 130;
+                return;
+              }
+              const moveU = easeOutCubic(seg(t, w0, w0 + 1.0));
+              st.x = dir * 0.6 * stageW * (1 - moveU);
+              st.cY = lerp(130, 0, easeOutCubic(seg(t, w0 + 0.65, w0 + 0.98)));
+            });
+          };
+
+          const applyIconFlood = (key, t0, nextTheme, color, core) => {
+            const st = state.get(key);
+            const fx = fxMap.get(key);
+            if (!st) return;
+
+            if (t < t0) {
+              st.s = 0;
+              st.r = 0;
+              if (fx) {
+                fx.style.visibility = 'hidden';
+                fx.style.transform = '';
+              }
+              return;
+            }
+
+            if (t < t0 + 0.7) {
+              const popU = easeOutBack(seg(t, t0, t0 + 0.6));
+              st.s = Math.max(0, popU);
+              st.r = lerp(0, 90, seg(t, t0, t0 + 0.6));
+              if (t < t0 + 0.6) st.cur = true;
+              if (fx) {
+                fx.style.visibility = 'hidden';
+                fx.style.transform = '';
+              }
+              return;
+            }
+
+            if (t < t0 + 1.5) {
+              const floodU = easeInQuad(seg(t, t0 + 0.7, t0 + 1.5));
+              const rot = lerp(90, 180, floodU);
+              st.s = 1;
+              st.r = rot;
+
+              if (fx) {
+                const b = boxes.get(key);
+                if (b) {
+                  const baseSize = Math.max(16, Math.min(b.w, b.h));
+                  const maxDist = Math.hypot(Math.max(b.x, stageW - b.x), Math.max(b.y, stageH - b.y));
+                  const rFull = (maxDist * 2) / (baseSize * core) + 2;
+                  const fxScale = lerp(1, rFull, floodU);
+                  fx.style.setProperty('--fx-size', `${baseSize.toFixed(1)}px`);
+                  fx.style.left = `${b.x.toFixed(1)}px`;
+                  fx.style.top = `${b.y.toFixed(1)}px`;
+                  fx.style.color = color;
+                  fx.style.visibility = 'visible';
+                  fx.style.transform = `scale(${fxScale.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
+                }
+              }
+              return;
+            }
+
+            // Flood finished: flip theme & hide flood overlay
+            theme = nextTheme;
+            st.s = 1;
+            st.r = 180;
+            if (fx) {
+              fx.style.visibility = 'hidden';
+              fx.style.transform = '';
+            }
+          };
+
+          // Initial "I build" unzoom (0.0 -> 1.1)
+          {
+            const unzoom = t < 0.2 ? 0 : easeInOutCubic(seg(t, 0.2, 1.1));
+            const isActive = t < 1.1;
+            if (isActive) focus = true;
+            const fit = isActive ? fitScale(['i', 'build']) : null;
+
+            ['i', 'build'].forEach((k) => {
+              const st = state.get(k);
+              if (!st) return;
+              st.cY = 0;
+              if (isActive && fit) {
+                st.cur = true;
+                const b = boxes.get(k);
+                const fullX = b ? (stageW / 2 - fit.cx) + (b.x - fit.cx) * (fit.s - 1) : 0;
+                const fullY = b ? (stageH / 2 - fit.cy) + (b.y - fit.cy) * (fit.s - 1) : 0;
+                st.x = lerp(fullX, 0, unzoom);
+                st.y = lerp(fullY, 0, unzoom);
+                st.s = lerp(fit.s, 1, unzoom);
+              }
+            });
+          }
+
+          // Beats 0..9
+          applyIconFlood('burst', 0.6, 'lime', '#c7ff3e', 0.32);
+          applyBig(['what', 'i2', 'notice'], 2.1);
+          applyBig(['fix'], 4.1);
+          applySlide(['what2', 'slows'], 6.1, -1);
+          applySlide(['people', 'down'], 7.3, 1);
+          applyIconFlood('spark', 8.6, 'ink', '#10110f', 0.16);
+          applyBig(['and', 'judge'], 10.1);
+          applyIconFlood('pinwheel', 12.1, 'lime', '#c7ff3e', 0.3);
+          applySlide(['it', 'by'], 13.6, 1);
+          applyBig(['impact'], 14.8);
+
+          // Final centered iris return flood (16.7 -> 17.5) -> ink end hold (17.5 -> 18.9)
+          if (irisEl) {
+            if (t >= 16.7 && t < 17.5) {
+              const iu = easeInQuad(seg(t, 16.7, 17.5));
+              const maxIris = Math.hypot(stageW, stageH) / 20 + 2;
+              irisEl.style.visibility = 'visible';
+              irisEl.style.transform = `scale(${lerp(0, maxIris, iu).toFixed(3)})`;
+            } else {
+              irisEl.style.visibility = 'hidden';
+              irisEl.style.transform = '';
+            }
+          }
+          if (t >= 17.5) {
+            theme = 'ink';
+          }
+        }
+
+        // Hide .k-fx and .k-iris cleanly when before pinned range
+        if (rawP <= 0) {
+          fxMap.forEach((fx) => {
+            fx.style.visibility = 'hidden';
+            fx.style.transform = '';
+          });
+          if (irisEl) {
+            irisEl.style.visibility = 'hidden';
+            irisEl.style.transform = '';
+          }
+        }
+
+        // Apply theme & focus attributes
+        kt.dataset.theme = theme;
+        if (focus) {
+          kt.dataset.focus = 'on';
+        } else {
+          delete kt.dataset.focus;
+        }
+
+        // Apply token transforms & character reveals
+        wordNodes.forEach((el) => {
+          const k = el.dataset.k;
+          const st = state.get(k);
+          if (!st) return;
+
+          if (st.cur) {
+            el.dataset.cur = '1';
+          } else {
+            delete el.dataset.cur;
+          }
+
+          if (el.classList.contains('ac-sh')) {
+            el.style.transform = `scale(${st.s.toFixed(3)}) rotate(${st.r.toFixed(2)}deg)`;
+          } else {
+            el.style.transform =
+              st.x === 0 && st.y === 0 && st.s === 1
+                ? ''
+                : `translate3d(${st.x.toFixed(2)}px, ${st.y.toFixed(2)}px, 0) scale(${st.s.toFixed(3)})`;
+            const chars = charMap.get(k) || [];
+            const cTrans = st.cY === 0 ? '' : `translateY(${st.cY.toFixed(2)}%)`;
+            const dotTrans = st.cY === 0 ? '' : `translateY(${(st.cY * 0.01).toFixed(3)}em)`;
+            chars.forEach((c) => {
+              c.style.transform = c.classList.contains('ac-dot') ? dotTrans : cTrans;
+            });
+          }
+        });
+
+        // Apply multi-depth voxel parallax props purely from (entryP, t)
+        voxEls.forEach((kv) => {
+          const bKey = kv.dataset.b;
+          const restR = Number(kv.dataset.r || 0);
+          const span = VOX_SPANS[bKey];
+          if (!span) return;
+
+          let sc = 0;
+          let rot = restR;
+          let yPct = 0;
+
+          if (bKey === '-1') {
+            if (rawP <= 0) {
+              const popU = seg(entryP, 0.2, 1.0);
+              sc = popU <= 0 ? 0 : Math.max(0, easeOutBack(popU));
+              rot = lerp(restR - 50, restR, popU);
+              yPct = lerp(0, -8, entryP);
+            } else if (t < span.outStart) {
+              sc = 1;
+              rot = restR;
+              yPct = lerp(-8, -30, seg(t, 0, span.outStart));
+            } else if (t < span.outEnd) {
+              const outU = easeInQuad(seg(t, span.outStart, span.outEnd));
+              sc = lerp(1, 0, outU);
+              rot = lerp(restR, restR + 70, outU);
+              yPct = -30;
+            }
+          } else {
+            if (rawP > 0 && t >= span.inStart && t < span.outEnd) {
+              yPct = lerp(0, -30, seg(t, span.inStart, span.outStart));
+              if (t < span.inEnd) {
+                const inU = seg(t, span.inStart, span.inEnd);
+                sc = Math.max(0, easeOutBack(inU));
+                rot = lerp(restR - 50, restR, inU);
+              } else if (t < span.outStart) {
+                sc = 1;
+                rot = restR;
+              } else {
+                const outU = easeInQuad(seg(t, span.outStart, span.outEnd));
+                sc = lerp(1, 0, outU);
+                rot = lerp(restR, restR + 70, outU);
+              }
+            }
+          }
+
+          if (sc <= 0.001) {
+            kv.style.visibility = 'hidden';
+            kv.style.transform = 'scale(0)';
+          } else {
+            kv.style.visibility = 'visible';
+            kv.style.transform = `translate3d(0, ${yPct.toFixed(2)}%, 0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+          }
+        });
+      };
+
+      const setupStatementMode = () => {
+        if (typeof modeCleanup === 'function') {
+          modeCleanup();
+          modeCleanup = null;
+        }
+        resetInlineStyles();
+
+        const isReduced = mqReduce.matches;
+        const isMobile = mqMobile.matches || mqCoarse.matches;
+
+        if (isReduced) {
+          return;
+        }
+
+        if (isMobile) {
+          if (!('IntersectionObserver' in window)) return;
+          wordNodes.forEach((w, idx) => {
+            w.style.opacity = '0';
+            w.style.transform = 'translateY(14px)';
+            w.style.transition = 'opacity 0.45s var(--ease), transform 0.45s var(--ease)';
+            w.style.transitionDelay = `${Math.min(idx * 28, 420)}ms`;
+          });
+
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                wordNodes.forEach((w) => {
+                  w.style.opacity = '1';
+                  w.style.transform = 'translateY(0)';
+                });
+                io.disconnect();
+              });
+            },
+            { threshold: 0.15 }
+          );
+          io.observe(statement);
+          modeCleanup = () => io.disconnect();
+          return;
+        }
+
+        // Desktop kinetic mode
+        kt.classList.add('kt-on');
+        let alive = true;
+        let resizeTimer = 0;
+
+        const remeasureAndRender = () => {
+          if (!alive) return;
+          measure();
+          renderAtScroll();
+        };
+
+        remeasureAndRender();
+        document.fonts?.ready?.then(remeasureAndRender);
+
+        const onScroll = () => renderAtScroll();
+        const onResize = () => {
+          const nextW = window.innerWidth;
+          if (Math.abs(nextW - lastWinW) > 40) {
+            lastWinW = nextW;
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(remeasureAndRender, 250);
+          } else {
+            renderAtScroll();
+          }
+        };
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onResize, { passive: true });
+
+        modeCleanup = () => {
+          alive = false;
+          clearTimeout(resizeTimer);
+          window.removeEventListener('scroll', onScroll);
+          window.removeEventListener('resize', onResize);
+        };
+      };
+
+      const onMediaChange = () => setupStatementMode();
+      [mqMobile, mqCoarse, mqReduce].forEach((mq) => {
+        if (typeof mq.addEventListener === 'function') {
+          mq.addEventListener('change', onMediaChange);
+        } else if (typeof mq.addListener === 'function') {
+          mq.addListener(onMediaChange);
+        }
+      });
+
+      setupStatementMode();
+
+      cleanups.push(() => {
+        if (typeof modeCleanup === 'function') {
+          modeCleanup();
+          modeCleanup = null;
+        }
+        [mqMobile, mqCoarse, mqReduce].forEach((mq) => {
+          if (typeof mq.removeEventListener === 'function') {
+            mq.removeEventListener('change', onMediaChange);
+          } else if (typeof mq.removeListener === 'function') {
+            mq.removeListener(onMediaChange);
+          }
+        });
+        resetInlineStyles();
+      });
+    }
 
     // 3. Interactive Capabilities Bento switcher
     const capButtons = Array.from(root.querySelectorAll('.cap-tile'));

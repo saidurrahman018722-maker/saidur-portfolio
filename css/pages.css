@@ -273,140 +273,309 @@
 /* --------------------------------------------------------------------------
    3. Scroll-Pinned Kinetic Statement Section (Ink <-> Lime Inversion)
    -------------------------------------------------------------------------- */
-.statement {
+.sec.statement {
+  padding-block: 0;
+  display: flow-root;
   position: relative;
-  min-height: 220vh;
-  background: var(--kbg);
-  color: var(--kfg);
-  transition: background 0.52s var(--ease), color 0.52s var(--ease);
+  height: auto;
+  min-height: 0;
 }
 
-.statement[data-theme='ink'] {
-  --kbg: var(--bg);
-  --kfg: var(--fg);
-  --kacc: var(--signal);
+.sec.statement:has(.kt.kt-on) {
+  min-height: calc(100svh + 550vh);
+}
+
+@media (max-width: 760px) and (hover: hover) and (pointer: fine) {
+  .sec.statement:has(.kt.kt-on) {
+    min-height: calc(100svh + 500vh);
+  }
+}
+
+.kt {
+  position: relative;
+  width: 100%;
+  background: var(--kbg);
+  color: var(--kfg);
+}
+
+.kt[data-theme="ink"] {
+  --kbg: #10110f;
+  --kfg: #f2f0e8;
+  --kacc: #c7ff3e;
   --kmuted: var(--muted);
 }
 
-.statement[data-theme='lime'] {
-  --kbg: var(--inv-bg);
-  --kfg: var(--inv-fg);
-  --kacc: var(--inv-fg);
+.kt[data-theme="lime"] {
+  --kbg: #c7ff3e;
+  --kfg: #10110f;
+  --kacc: #10110f;
   --kmuted: var(--inv-muted);
 }
 
-.statement__sticky {
+.kt.kt-on {
   position: sticky;
   top: 0;
-  min-height: 100svh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-block: 104px 64px;
+  height: 100svh;
+  display: grid;
+  place-items: center;
   overflow: hidden;
-}
-
-.statement__inner {
-  position: relative;
-  width: 100%;
-  max-width: var(--max-w);
-  padding-inline: var(--pad);
-  text-align: left;
-  z-index: 2;
-}
-
-.statement__kicker {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--kmuted);
-  margin-bottom: 24px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.statement__text {
-  font-family: var(--font-display);
-  font-size: clamp(2.15rem, 5.15vw, 4.9rem);
-  font-weight: 700;
-  line-height: 0.98;
-  letter-spacing: -0.04em;
-  text-transform: uppercase;
+  background: var(--kbg);
   color: var(--kfg);
-  max-width: 19ch;
 }
 
-.statement__word {
+.kt .quote {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 0 var(--pad);
+  margin: 0;
+}
+
+.kt:not(.kt-on) .quote {
+  padding-block: clamp(72px, 16vw, 120px);
+  padding-inline: var(--pad);
+}
+
+.kt .qx {
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 7vw, 8rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  max-width: 14em;
+  text-wrap: balance;
+  color: var(--kfg);
+  margin: 0;
+}
+
+.kt .qx .w {
   display: inline-block;
-  margin-right: 0.18em;
-  opacity: 0.24;
-  transform: translateY(14px);
-  transition: opacity 0.42s var(--ease), transform 0.42s var(--ease), color 0.35s var(--ease);
+  position: relative;
 }
 
-.statement__word.is-lit {
-  opacity: 1;
-  transform: translateY(0);
+.kt.kt-on .qx .w {
+  will-change: transform, opacity;
 }
 
-.statement__glyph {
-  display: inline-flex;
-  width: 0.68em;
-  height: 0.68em;
-  vertical-align: -0.04em;
-  margin-inline: 0.08em;
-  color: var(--kacc);
+.kt.kt-on .qx .w:not(.ac-sh) {
+  display: inline-block;
+  margin-block: -0.08em -0.16em;
+  padding-block: 0.08em 0.16em;
+  margin-inline: -0.04em;
+  padding-inline: 0.04em;
+  overflow: clip;
 }
 
-.statement__glyph svg {
-  width: 100%;
-  height: 100%;
-}
-
-.statement__progress {
-  margin-top: 40px;
-  width: min(320px, 70%);
-  height: 3px;
-  background: color-mix(in srgb, var(--kfg) 18%, transparent);
-  border-radius: 3px;
-  overflow: hidden;
-}
-
-.statement__progress-fill {
-  height: 100%;
-  width: 100%;
-  background: var(--kacc);
-  transform-origin: left center;
-  transform: scaleX(0);
-}
-
-/* Floating voxel SVG decorations */
-.voxel-prop {
-  position: absolute;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.9;
+.kt.kt-on .qx .w .c {
+  display: inline-block;
   will-change: transform;
 }
 
-.voxel-prop--terminal {
-  bottom: 9%;
-  left: 6%;
-  width: clamp(72px, 8vw, 118px);
+.kt.kt-on .qx .w[data-cur="1"] {
+  z-index: 3;
 }
 
-.voxel-prop--bolt {
-  top: 18%;
-  right: 8%;
-  width: clamp(56px, 6.2vw, 94px);
+.kt .qx .w.ac-sh {
+  display: inline-block;
+  transform-origin: center center;
 }
 
-.voxel-prop--brackets {
-  bottom: 14%;
-  right: 12%;
-  width: clamp(68px, 7.2vw, 108px);
+.kt .qx .ac-sh .gl {
+  fill: var(--kacc);
+  color: var(--kacc);
+  stroke: none;
+}
+
+.kt.kt-on .qx .ac-sh .gl {
+  animation: none;
+}
+
+/* Word accents & theme contrast */
+.kt .qx .w.hl {
+  color: var(--kacc);
+}
+
+.kt .qx .w.ac-lav {
+  color: var(--lav);
+}
+
+.kt .qx .w.ac-amb {
+  color: var(--sun);
+}
+
+.kt[data-theme="lime"] .qx .w.ac-lav,
+.kt[data-theme="lime"] .qx .w.ac-amb {
+  color: var(--kfg);
+}
+
+.kt .qx .w.ac-out {
+  color: transparent;
+  -webkit-text-stroke: 0.025em var(--kfg);
+}
+
+.kt .qx .ac-dot {
+  display: inline-block;
+  width: 0.2em;
+  height: 0.2em;
+  border-radius: 50%;
+  margin-left: 0.05em;
+  vertical-align: 0.02em;
+  background: var(--sun);
+  color: transparent;
+  font-size: 1em;
+  line-height: 0;
+  overflow: hidden;
+}
+
+.kt[data-theme="lime"] .qx .ac-dot {
+  background: var(--kacc);
+}
+
+/* Spotlight focus dimming */
+.kt.kt-on[data-focus="on"] .qx .w:not([data-cur="1"]) {
+  color: color-mix(in srgb, var(--kfg) 16%, transparent);
+}
+
+.kt.kt-on[data-focus="on"] .qx .w.ac-out:not([data-cur="1"]) {
+  color: transparent;
+  -webkit-text-stroke-color: color-mix(in srgb, var(--kfg) 16%, transparent);
+}
+
+.kt.kt-on[data-focus="on"] .qx .w:not([data-cur="1"]) .ac-dot {
+  background: color-mix(in srgb, var(--kfg) 16%, transparent);
+}
+
+.kt.kt-on[data-focus="on"] .qx .ac-sh:not([data-cur="1"]) .gl {
+  fill: color-mix(in srgb, var(--kacc) 16%, transparent);
+  color: color-mix(in srgb, var(--kacc) 16%, transparent);
+}
+
+/* Fullscreen glyph flood (.k-fx) & closing iris (.k-iris) */
+.k-fx,
+.k-iris {
+  display: none;
+}
+
+.kt.kt-on .k-fx,
+.kt.kt-on .k-iris {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  transform-origin: center center;
+  pointer-events: none;
+  z-index: 4;
+  visibility: hidden;
+  display: block;
+}
+
+.kt.kt-on .k-fx {
+  width: var(--fx-size, 64px);
+  height: var(--fx-size, 64px);
+}
+
+.kt.kt-on .k-fx svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+  color: inherit;
+}
+
+.kt.kt-on .k-iris {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #10110f;
+}
+
+/* Multi-depth blurred voxel props (.k-vox / .kv) */
+.k-vox {
+  display: none;
+}
+
+.kt.kt-on .k-vox {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.kt.kt-on .kv {
+  position: absolute;
+  width: calc(var(--s, 1) * min(12vw, 19vh));
+  translate: -50% -50%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.kt.kt-on .kv svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.kt.kt-on .kv[data-depth="far"] {
+  z-index: 1;
+  opacity: 0.56;
+  filter: blur(2.6px) saturate(0.85) drop-shadow(0 8px 12px rgba(0, 0, 0, 0.28));
+}
+
+.kt.kt-on .kv[data-depth="mid"] {
+  z-index: 2;
+  opacity: 0.96;
+  filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.35));
+}
+
+.kt.kt-on .kv[data-depth="near"] {
+  z-index: 3;
+  opacity: 1;
+  filter: blur(0.6px) drop-shadow(0 28px 34px rgba(0, 0, 0, 0.42));
+}
+
+/* Mobile, coarse pointer & reduced-motion unpinned static fallback */
+@media (max-width: 860px), (hover: none) and (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .sec.statement,
+  .sec.statement:has(.kt.kt-on) {
+    height: auto;
+    min-height: 0;
+  }
+
+  .kt,
+  .kt.kt-on {
+    position: relative;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    display: block;
+  }
+
+  .kt .quote {
+    padding-block: clamp(72px, 16vw, 120px);
+    padding-inline: var(--pad);
+  }
+
+  .kt .k-vox,
+  .kt .k-fx,
+  .kt .k-iris {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kt .qx .w,
+  .kt .qx .w .c {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .kt .qx .ac-sh .gl {
+    animation: none;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1719,9 +1888,6 @@
     flex: 0 0 94%;
   }
 
-  .statement {
-    min-height: 170vh;
-  }
 }
 
 @media (max-width: 480px) {

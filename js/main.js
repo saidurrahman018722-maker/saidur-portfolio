@@ -1,6 +1,7 @@
 import { mountHeader } from './components/header.js';
 import { mountFooter } from './components/footer.js';
 import { mountRoute, navigateTo } from './router.js';
+import { initSmoothScroll, scrollToTarget } from './lib/smoothScroll.js';
 
 const dismissInitialLoader = () => {
   const loader = document.getElementById('site-loader');
@@ -31,6 +32,7 @@ const dismissInitialLoader = () => {
 };
 
 const init = () => {
+  initSmoothScroll();
   const { closeMenu, closeAvatar } = mountHeader();
   mountFooter();
 
@@ -51,13 +53,23 @@ const init = () => {
       return;
     }
 
+    if (rawHref === '#top') {
+      e.preventDefault();
+      closeMenu();
+      closeAvatar();
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      scrollToTarget(0, { immediate: reduceMotion });
+      return;
+    }
+
     if (rawHref.startsWith('#')) {
       const target = document.querySelector(rawHref);
       if (target) {
         e.preventDefault();
         closeMenu();
         closeAvatar();
-        target.scrollIntoView({ behavior: 'smooth' });
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        scrollToTarget(target, { immediate: reduceMotion });
       }
       return;
     }

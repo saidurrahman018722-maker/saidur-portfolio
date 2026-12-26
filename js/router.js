@@ -5,6 +5,7 @@ import { renderCapabilities } from './views/capabilities.js';
 import { renderAbout } from './views/about.js';
 import { renderLabs, renderLabDetail } from './views/labs.js';
 import { renderInquire } from './views/inquire.js';
+import { scrollToTarget, pauseSmoothScroll, resumeSmoothScroll } from './lib/smoothScroll.js';
 
 let currentCleanup = null;
 let revealObserver = null;
@@ -54,11 +55,15 @@ export const mountRoute = (pathname, hash = '') => {
   const app = document.getElementById('app');
   if (!app) return;
 
-  document.documentElement.classList.remove('menu-open', 'face-open');
+  document.documentElement.classList.remove('menu-open', 'face-open', 'kt-pinned');
 
   if (typeof currentCleanup === 'function') {
     currentCleanup();
     currentCleanup = null;
+  }
+
+  if (!hash || hash === '#top') {
+    scrollToTarget(0, { immediate: true });
   }
 
   const view = resolveRoute(pathname);
@@ -72,15 +77,16 @@ export const mountRoute = (pathname, hash = '') => {
 
   setupReveals(app);
 
-  if (hash) {
+  if (hash && hash !== '#top') {
     requestAnimationFrame(() => {
       const target = document.querySelector(hash);
       if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        scrollToTarget(target, { immediate: reduceMotion });
       }
     });
   } else {
-    window.scrollTo(0, 0);
+    scrollToTarget(0, { immediate: true });
   }
 };
 
@@ -91,8 +97,13 @@ export const navigateTo = (href, push = true) => {
 
   // Same-page hash navigation
   if (nextPath === currentPath && url.hash) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (url.hash === '#top') {
+      scrollToTarget(0, { immediate: reduceMotion });
+      return;
+    }
     const target = document.querySelector(url.hash);
-    if (target) target.scrollIntoView({ behavior: 'smooth' });
+    if (target) scrollToTarget(target, { immediate: reduceMotion });
     return;
   }
 
@@ -108,6 +119,7 @@ export const navigateTo = (href, push = true) => {
   }
 
   isTransitioning = true;
+  pauseSmoothScroll();
   curtain.classList.remove('is-exit');
   curtain.classList.add('is-active');
 
@@ -121,6 +133,7 @@ export const navigateTo = (href, push = true) => {
       setTimeout(() => {
         curtain.classList.remove('is-exit');
         isTransitioning = false;
+        resumeSmoothScroll();
       }, 360);
     });
   }, 240);

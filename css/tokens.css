@@ -18,6 +18,8 @@
   --inv-bg: #c7ff3e;
   --inv-fg: #10110f;
   --inv-muted: #4c5a26;
+  --lav: #b9a7ee;
+  --sun: #ffc83d;
   --grid: color-mix(in srgb, var(--fg) 12%, transparent);
 
   /* Dynamic statement theme variables */
@@ -86,6 +88,10 @@ html {
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+html.smooth-scroll {
+  scroll-behavior: auto;
 }
 
 html.menu-open,
