@@ -79,6 +79,11 @@ const SYMBOL_MAP = {
   tri: 'g-tri',
   orbit: 'g-orbit',
   ast: 'g-ast',
+  globe: 'g-globe',
+  rays: 'g-rays',
+  flower: 'g-flower',
+  ddd: 'g-ddd',
+  arcs: 'g-arcs',
 };
 
 export const SPIN_GLYPHS = new Set([
@@ -94,6 +99,17 @@ export const SPIN_GLYPHS = new Set([
   'spark',
 ]);
 
+export const SWAP_GLYPHS = [
+  'burst',
+  'spark',
+  'clover',
+  'pinwheel',
+  'flower',
+  'sqcirc',
+  'circsq',
+  'cross',
+];
+
 export const glyph = (name, className = '') => {
   const raw = GLYPHS[name] || GLYPHS.spark;
   if (!className) return raw;
@@ -108,6 +124,39 @@ export const renderHeroGlyph = (name, options = {}) => {
   const symbolId = SYMBOL_MAP[name] || 'g-spark';
   const cls = ['gl', spin ? 'spin' : '', extraClass].filter(Boolean).join(' ');
   return `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true"><use href="#${symbolId}" /></svg>`;
+};
+
+/**
+ * Renders an inline geometric `.emo.emo-g` glyph inside editorial copy and display lines.
+ */
+export const renderEmoGlyph = (name, options = {}) => {
+  const { spin = SPIN_GLYPHS.has(name) } = options;
+  const symbolId = SYMBOL_MAP[name] || 'g-spark';
+  const cls = ['gl', spin ? 'spin' : ''].filter(Boolean).join(' ');
+  return `<span class="emo emo-g" data-g="${escapeAttr(name)}" aria-hidden="true"><svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#${symbolId}" /></svg></span>`;
+};
+
+/**
+ * Renders a split-character `[data-gs]` heading that periodically swaps individual
+ * letters with geometric lime SVG glyphs when visible.
+ */
+export const renderGlyphSwapHeading = (text, options = {}) => {
+  const { tag = 'h2', id = '', className = 'disp', underline = true } = options;
+  const classes = [className, underline ? 'gs-ul' : ''].filter(Boolean).join(' ');
+  const tokens = String(text).split(/(\s+)/).filter(Boolean);
+  const inner = tokens
+    .map((tok) => {
+      if (/^\s+$/.test(tok)) {
+        return `<span>${escapeHtml(tok)}</span>`;
+      }
+      const chars = [...tok]
+        .map((ch) => `<span class="g">${escapeHtml(ch)}</span>`)
+        .join('');
+      return `<span class="gw" aria-hidden="true">${chars}</span>`;
+    })
+    .join('');
+
+  return `<${tag}${id ? ` id="${escapeAttr(id)}"` : ''} class="${escapeAttr(classes)}" data-gs="" aria-label="${escapeAttr(text)}">${inner}</${tag}>`;
 };
 
 export const renderGlyphInline = (name, extraClass = '') =>

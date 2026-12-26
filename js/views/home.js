@@ -2,7 +2,19 @@ import { PROFILE } from '../data/profile.js';
 import { CAPABILITIES } from '../data/capabilities.js';
 import { PROJECTS, PROJECT_CATEGORIES, countProjectsByCategory } from '../data/projects.js';
 import { LABS } from '../data/labs.js';
-import { glyph, renderHeroGlyph, renderGlyphInline, renderGlyphTitle, renderStamp, renderVoxelProp, escapeHtml } from '../components/glyphs.js';
+import {
+  glyph,
+  renderHeroGlyph,
+  renderEmoGlyph,
+  renderGlyphSwapHeading,
+  renderGlyphInline,
+  renderGlyphTitle,
+  renderStamp,
+  renderVoxelProp,
+  SPIN_GLYPHS,
+  SWAP_GLYPHS,
+  escapeHtml,
+} from '../components/glyphs.js';
 import { renderCover, renderLabPreview } from '../components/visuals.js';
 
 const scrambleYear = (el, targetYear) => {
@@ -157,80 +169,60 @@ export const renderHome = () => {
     </section>
 
     <!-- 4. About Editorial Section -->
-    <section id="about" class="sec x">
+    <section id="about" class="sec x" aria-labelledby="about-h">
       <div class="container">
-        <div class="reveal">
-          ${renderGlyphTitle(
-            [
-              { type: 'text', value: 'D' },
-              { type: 'glyph', name: 'circleSquare' },
-              { type: 'text', value: 'SIGN FIRST, THEN CODE' },
-            ],
-            { tag: 'h2', sizeClass: 'disp-lg' }
-          )}
+        <div class="sec-head reveal reveal--mask">
+          ${renderGlyphSwapHeading('Design first, then code', { tag: 'h2', id: 'about-h', className: 'disp', underline: true })}
         </div>
-        <div class="about-editorial__grid reveal">
-          <div class="about-editorial__side">
-            <span>// ABOUT SAIDUR</span>
-            <span>${escapeHtml(PROFILE.location)}</span>
-            <a href="/about" data-route style="color:var(--signal);text-decoration:underline;text-underline-offset:4px;margin-top:6px">Read full story →</a>
-          </div>
-          <div class="about-editorial__copy">
-            ${PROFILE.bioParagraphs
-              .map(
-                (p) =>
-                  `<p>${renderGlyphInline(p.glyph, 'glyph-inline--text')} ${escapeHtml(p.text)}</p>`
-              )
-              .join('')}
-          </div>
+        <div class="story">
+          <p class="reveal">
+            ${renderEmoGlyph('spark')} I'm Saidur Rahman! ${renderEmoGlyph('clover', { spin: false })} I build across the full stack from ${renderEmoGlyph('pinwheel')} Bangladesh, starting with crisp interactive interfaces in React and TypeScript and going deep into backend architecture. Across 10+ builds I've shipped systems ${renderEmoGlyph('spark')} across real-time messaging, fintech, Kafka microservices, and computer vision ${renderEmoGlyph('globe', { spin: false })}.
+          </p>
+          <p class="reveal">
+            ${renderEmoGlyph('burst')} Architecture and interface craft shape every build equally. From millisecond fraud rule engines and atomic banking ledgers to multi-gateway commerce backends and live PyTorch apps ${renderEmoGlyph('tri')}, I build clean, shared patterns that stay fast and maintainable after launch.
+          </p>
+          <p class="reveal">
+            Right now I'm focused on resilient distributed systems ${renderEmoGlyph('orbit')}, practical AI products with human feedback loops, and unmistakable web experiences that survive contact with real users ${renderEmoGlyph('rays')}.
+          </p>
+          <p class="reveal">
+            Have something worth building well? Let's make it ${renderEmoGlyph('sqcirc', { spin: false })} together! ${renderEmoGlyph('flower')}
+          </p>
         </div>
       </div>
     </section>
 
     <!-- 5. Milestone Section -->
-    <section class="sec sec--tight x">
+    <section class="sec state x" aria-labelledby="state-h">
       <div class="container">
-        <div class="milestone__grid reveal">
-          <div>
-            ${renderGlyphTitle(
-              [
-                { type: 'text', value: '10+ BU' },
-                { type: 'glyph', name: 'cross' },
-                { type: 'text', value: 'LDS. AI TO KAFKA.' },
-              ],
-              { tag: 'h2', sizeClass: 'disp-lg' }
-            )}
-            <p class="milestone__sub">
-              Across real-time messaging, fraud detection, distributed event brokers, banking ledgers, e-commerce APIs, and computer vision products deployed live to the web.
-            </p>
-          </div>
-          <div class="milestone__visual">
-            <div class="milestone__badge-grid">
-              ${PROFILE.stats
-                .map(
-                  (s) => `
-                  <div class="stat-tile ${s.accent ? 'stat-tile--lime' : ''}">
-                    <div class="stat-tile__num">${escapeHtml(s.num)}</div>
-                    <div class="stat-tile__label">${escapeHtml(s.label)}</div>
-                  </div>
-                `
-                )
-                .join('')}
-            </div>
-          </div>
-        </div>
+        <div class="state-vox" aria-hidden="true">${renderVoxelProp('rocket')}</div>
+        <h2 class="disp" id="state-h">
+          <span class="ln reveal"><span class="num">10</span>+ builds. ${renderEmoGlyph('ddd', { spin: false })}</span>
+          <span class="ln reveal">AI to Kafka ${renderEmoGlyph('dots', { spin: false })}</span>
+          <span class="ln reveal">systems<span class="sig">.</span> ${renderEmoGlyph('spark')}</span>
+        </h2>
+        <p class="aside reveal">
+          Across real-time messaging ${renderEmoGlyph('circsq', { spin: false })}, fraud detection ${renderEmoGlyph('dots', { spin: false })}, AI &amp; computer vision ${renderEmoGlyph('orbit')}, distributed Kafka brokers, fintech ledgers, multi-gateway commerce, and WebGL 3D ${renderEmoGlyph('globe', { spin: false })}. Built end-to-end from schema to interface ${renderEmoGlyph('arcs', { spin: false })}, with systems discipline on every release.
+        </p>
       </div>
     </section>
 
-    <!-- 6. Domains Marquee Band -->
-    <section class="sec sec--tight x domains-band">
-      <div class="container domains-band__head">
-        <span class="eyebrow">Systems &amp; domains I build across</span>
-        <span class="status-pill"><span class="status-dot"></span>${PROJECTS.length} public repositories · 2 live AI web apps</span>
-      </div>
-      <div class="marquee" style="--speed:34s">
-        <div class="marquee__track">
-          ${repeatedDomains.map((d) => `<span class="domain-chip">${escapeHtml(d)}</span>`).join('')}
+    <!-- 6. 5-Column Cycling Stack/Domain Slots -->
+    <section class="marks x" aria-labelledby="marks-h">
+      <div class="container">
+        <div class="marks-head reveal">
+          <p id="marks-h">Systems, domains &amp; stacks I build across</p>
+          <span class="pill pill-ghost marks-count">
+            <i aria-hidden="true"></i>${PROJECTS.length} public builds · 2 live AI apps
+          </span>
+        </div>
+        <div class="slots" id="slots" style="--n:5">
+          ${PROFILE.slotMarks
+            .slice(0, 5)
+            .map(
+              (label, idx) =>
+                `<div class="slot"><span class="wm${idx % 2 ? ' alt' : ''}">${escapeHtml(label)}</span></div>`
+            )
+            .join('')}
         </div>
       </div>
     </section>
@@ -1039,6 +1031,164 @@ export const renderHome = () => {
           }
         });
         resetInlineStyles();
+      });
+    }
+
+    // 2b. Live Glyph-Swap Heading Controller ([data-gs])
+    const gsHeadings = Array.from(root.querySelectorAll('[data-gs]'));
+    if (gsHeadings.length && !reduceMotion) {
+      const activeHeadings = new Set();
+      const gsTimers = new Set();
+
+      const swapOneLetter = (heading) => {
+        if (!heading.isConnected) {
+          activeHeadings.delete(heading);
+          return;
+        }
+        if (heading.querySelector('.g.sw')) return;
+
+        const fontSize = Number.parseFloat(getComputedStyle(heading).fontSize) || 16;
+        const candidates = Array.from(heading.querySelectorAll('.g')).filter(
+          (el) => /[a-z0-9]/i.test(el.textContent || '') && el.getBoundingClientRect().width >= 0.5 * fontSize
+        );
+        if (!candidates.length) return;
+
+        const target = candidates[Math.floor(Math.random() * candidates.length)];
+        const glyphName = SWAP_GLYPHS[Math.floor(Math.random() * SWAP_GLYPHS.length)];
+        target.classList.add('sw');
+        target.insertAdjacentHTML(
+          'beforeend',
+          renderHeroGlyph(glyphName, { spin: SPIN_GLYPHS.has(glyphName), extraClass: 'gs-g' })
+        );
+
+        const tid = setTimeout(() => {
+          gsTimers.delete(tid);
+          target.classList.remove('sw');
+          target.querySelector('.gs-g')?.remove();
+        }, 560);
+        gsTimers.add(tid);
+      };
+
+      let gsObserver = null;
+      if ('IntersectionObserver' in window) {
+        gsObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              activeHeadings.add(entry.target);
+            } else {
+              activeHeadings.delete(entry.target);
+            }
+          });
+        });
+        gsHeadings.forEach((h) => gsObserver.observe(h));
+      } else {
+        gsHeadings.forEach((h) => activeHeadings.add(h));
+      }
+
+      const gsInterval = setInterval(() => {
+        if (document.hidden) return;
+        activeHeadings.forEach(swapOneLetter);
+      }, 700);
+
+      cleanups.push(() => {
+        clearInterval(gsInterval);
+        gsTimers.forEach((tid) => clearTimeout(tid));
+        gsTimers.clear();
+        gsObserver?.disconnect();
+        activeHeadings.clear();
+        gsHeadings.forEach((h) => {
+          h.querySelectorAll('.g.sw').forEach((el) => {
+            el.classList.remove('sw');
+            el.querySelector('.gs-g')?.remove();
+          });
+        });
+      });
+    }
+
+    // 2c. 5-Column / 3-Column Cycling Slot Machine (#slots)
+    const slotsEl = root.querySelector('#slots');
+    if (slotsEl && Array.isArray(PROFILE.slotMarks) && PROFILE.slotMarks.length) {
+      const items = PROFILE.slotMarks;
+      const getCols = () => (window.innerWidth < 640 ? 3 : 5);
+      let currentCols = 0;
+      let slotInterval = 0;
+      const slotTimers = new Set();
+      const slotRafs = new Set();
+
+      const clearSlotTimers = () => {
+        clearInterval(slotInterval);
+        slotInterval = 0;
+        slotTimers.forEach((tid) => clearTimeout(tid));
+        slotTimers.clear();
+        slotRafs.forEach((rid) => cancelAnimationFrame(rid));
+        slotRafs.clear();
+      };
+
+      const buildSlots = (cols) => {
+        clearSlotTimers();
+        currentCols = cols;
+        slotsEl.style.setProperty('--n', String(cols));
+        slotsEl.innerHTML = items
+          .slice(0, cols)
+          .map(
+            (label, idx) =>
+              `<div class="slot"><span class="wm${idx % 2 ? ' alt' : ''}">${escapeHtml(label)}</span></div>`
+          )
+          .join('');
+
+        if (reduceMotion || items.length <= cols) return;
+
+        let cursor = cols % items.length;
+        slotInterval = setInterval(() => {
+          if (document.hidden) return;
+          Array.from(slotsEl.children).forEach((slotNode, idx) => {
+            const t1 = setTimeout(() => {
+              slotTimers.delete(t1);
+              const wm = slotNode.firstElementChild;
+              if (!wm || !wm.isConnected) return;
+
+              const nextIdx = cursor;
+              const nextLabel = items[nextIdx];
+              const isAlt = nextIdx % 2 === 1;
+              cursor = (cursor + 1) % items.length;
+
+              wm.classList.add('out');
+              const t2 = setTimeout(() => {
+                slotTimers.delete(t2);
+                if (!wm.isConnected) return;
+                wm.className = isAlt ? 'wm alt in' : 'wm in';
+                wm.textContent = nextLabel;
+
+                const r1 = requestAnimationFrame(() => {
+                  slotRafs.delete(r1);
+                  const r2 = requestAnimationFrame(() => {
+                    slotRafs.delete(r2);
+                    wm.classList.remove('in');
+                  });
+                  slotRafs.add(r2);
+                });
+                slotRafs.add(r1);
+              }, 450);
+              slotTimers.add(t2);
+            }, 140 * idx);
+            slotTimers.add(t1);
+          });
+        }, 3200);
+      };
+
+      buildSlots(getCols());
+
+      const onSlotResize = () => {
+        const nextCols = getCols();
+        if (nextCols !== currentCols) {
+          buildSlots(nextCols);
+        }
+      };
+
+      window.addEventListener('resize', onSlotResize, { passive: true });
+      cleanups.push(() => {
+        clearSlotTimers();
+        window.removeEventListener('resize', onSlotResize);
       });
     }
 

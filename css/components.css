@@ -272,6 +272,96 @@
   height: 100%;
 }
 
+/* Inline geometric .emo.emo-g & live glyph-swap headings ([data-gs], .gs-ul) */
+.emo {
+  display: inline-block;
+  vertical-align: -0.3em;
+  text-align: center;
+  width: 1.3em;
+  height: 1.3em;
+  margin-inline: 0.04em;
+  line-height: 1.3em;
+  transition: transform 0.4s var(--ease);
+}
+
+.emo svg {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.emo.emo-g {
+  vertical-align: -0.05em;
+  width: 0.82em;
+  height: 0.82em;
+  line-height: 1;
+  font-size: inherit;
+  margin-inline: 0.1em;
+}
+
+.disp .emo.emo-g {
+  vertical-align: 0.02em;
+  width: 0.7em;
+  height: 0.7em;
+  margin-left: 0.12em;
+  margin-right: 0;
+}
+
+.emo.emo-g:hover {
+  transform: scale(1.15);
+}
+
+.emo:hover .gl {
+  animation-duration: 2.4s;
+}
+
+.cap-tile .emo:hover .gl,
+.cap-card-emo .emo:hover .gl {
+  animation-duration: 16s;
+}
+
+.gs-ul {
+  border-bottom: clamp(4px, 0.08em, 14px) solid var(--signal);
+  width: fit-content;
+  max-width: 100%;
+  padding-bottom: 0.1em;
+}
+
+[data-gs] .gw {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+[data-gs] .g {
+  display: inline-block;
+  position: relative;
+}
+
+[data-gs] .g.sw {
+  color: transparent;
+  -webkit-text-stroke: 0;
+}
+
+[data-gs] .g .gs-g {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(0.6em, 100%);
+  height: auto;
+  aspect-ratio: 1;
+  stroke: none;
+  pointer-events: none;
+  animation: 0.26s cubic-bezier(0.3, 1.6, 0.5, 1) gsIn;
+}
+
+@keyframes gsIn {
+  0% {
+    rotate: -60deg;
+    scale: 0.2;
+  }
+}
+
 /* Reveal Animations */
 .reveal {
   opacity: 0;
@@ -287,6 +377,33 @@
   opacity: 1;
   transform: translateY(0);
   clip-path: inset(0 0 0 0);
+}
+
+.reveal--mask {
+  opacity: 1;
+  transform: none;
+  clip-path: none;
+}
+
+.reveal--mask > * {
+  transform: translateY(44px);
+  clip-path: inset(0 0 100% 0);
+  transition:
+    transform 1s var(--ease),
+    clip-path 1s var(--ease);
+}
+
+.reveal--mask.is-revealed > * {
+  transform: translateY(0);
+  clip-path: inset(0 0 -20% 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal--mask > * {
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
 }
 
 /* Rotating Circular Stamp */

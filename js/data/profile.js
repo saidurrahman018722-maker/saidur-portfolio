@@ -32,6 +32,24 @@ export const PROFILE = {
     'REST & Prisma APIs',
   ],
 
+  slotMarks: [
+    'ChatWave',
+    'Kafka Mesh',
+    'Night Watch',
+    'Arknights AI',
+    'ShopNest',
+    'Socket.IO',
+    'PyTorch CV',
+    'Fintech APIs',
+    'Redis Cache',
+    'Prisma ORM',
+    'Three.js 3D',
+    'Stripe Pay',
+    'PostgreSQL',
+    'Docker Apps',
+    'React 19',
+  ],
+
   skillsStrip: [
     'TypeScript',
     'Node.js',

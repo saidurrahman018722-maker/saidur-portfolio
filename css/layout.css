@@ -49,7 +49,7 @@ footer {
 }
 
 /* Zero-specificity background masking scoped strictly to dark editorial bands & footer */
-:where(#app > section.sec, #app > section.wave, #app > section.wave-band, #app > section.domains-band, footer.footer) {
+:where(#app > section.sec, #app > section.wave, #app > section.wave-band, #app > section.domains-band, #app > section.marks, footer.footer) {
   position: relative;
   z-index: var(--z-base);
   background: var(--bg);

@@ -579,24 +579,63 @@
 }
 
 /* --------------------------------------------------------------------------
-   4. About Editorial Section & Milestone
+   4. About Editorial (#about), Milestone (.state) & Cycling Slots (.marks)
    -------------------------------------------------------------------------- */
-.about-editorial__grid {
-  margin-top: clamp(36px, 5vw, 68px);
+#about {
+  position: relative;
+  z-index: 1;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.sec-head {
   display: grid;
-  grid-template-columns: minmax(0, 0.34fr) minmax(0, 0.66fr);
-  gap: 32px;
+  align-items: end;
+  row-gap: 14px;
+  margin-bottom: clamp(28px, 4vw, 56px);
 }
 
-.about-editorial__side {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  color: var(--muted);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.sec-head h2 {
+  grid-column: 1 / -1;
+  font-size: clamp(2.65rem, 8vw, 8.5rem);
+  line-height: 0.9;
 }
 
+.story {
+  display: grid;
+  gap: 1.1em;
+  max-width: 31em;
+  font-size: clamp(1.3rem, 2.45vw, 2.3rem);
+  font-weight: 500;
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+
+.story p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.story p.reveal:nth-child(2) {
+  transition-delay: 80ms;
+}
+
+.story p.reveal:nth-child(3) {
+  transition-delay: 160ms;
+}
+
+.story p.reveal:nth-child(4) {
+  transition-delay: 240ms;
+}
+
+@media (min-width: 1100px) {
+  .story {
+    margin-left: calc(25% + 5px);
+  }
+}
+
+/* Preserved for /about subpage (js/views/about.js) */
 .about-editorial__copy {
   display: flex;
   flex-direction: column;
@@ -612,91 +651,218 @@
   color: var(--muted-strong);
 }
 
-.milestone__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  align-items: center;
-  gap: 40px;
+/* Section 5: Milestone (.state) */
+.state {
+  position: relative;
+  z-index: 1;
+  --bg: #0a0b09;
+  --fg: #f2f0e8;
+  --muted: #9b9d95;
+  background: #0a0b09;
+  color: var(--fg);
 }
 
-.milestone__sub {
-  margin-top: 22px;
-  max-width: 540px;
-  font-size: clamp(1.02rem, 1.4vw, 1.2rem);
-  color: var(--muted-strong);
-  line-height: 1.6;
+.state .container {
+  position: relative;
 }
 
-.milestone__visual {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-}
-
-.milestone__badge-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  width: 100%;
-  max-width: 400px;
-}
-
-.stat-tile {
-  padding: 24px 20px;
-  border-radius: var(--radius-md);
-  background: var(--tile-a);
-  border: 1px solid var(--line);
-}
-
-.stat-tile--lime {
-  background: var(--signal);
-  color: var(--on-signal);
-  border-color: var(--signal);
-}
-
-.stat-tile__num {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 3.6vw, 2.9rem);
-  font-weight: 700;
-  line-height: 0.96;
+.state h2 {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(2.45rem, 8vw, 9rem);
+  line-height: 0.92;
   letter-spacing: -0.04em;
 }
 
-.stat-tile__label {
-  margin-top: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  opacity: 0.78;
+.state h2 .ln {
+  display: block;
 }
 
-/* Domains / Stack Marquee */
-.domains-band {
-  text-align: center;
+.state h2 .ln.reveal:nth-child(2) {
+  transition-delay: 80ms;
 }
 
-.domains-band__head {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 30px;
+.state h2 .ln.reveal:nth-child(3) {
+  transition-delay: 160ms;
 }
 
-.domain-chip {
-  font-family: var(--font-display);
-  font-size: clamp(1.4rem, 2.6vw, 2.2rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  color: rgba(242, 240, 232, 0.42);
-  padding-inline: 28px;
-  white-space: nowrap;
-  transition: color var(--dur-fast) var(--ease);
+.state .num {
+  font-variant-numeric: tabular-nums;
 }
 
-.domain-chip:hover {
+.state-vox {
+  position: absolute;
+  z-index: 1;
+  top: clamp(48px, 8vw, 130px);
+  right: clamp(8px, 7%, 120px);
+  width: clamp(72px, 17vw, 270px);
+  height: auto;
+  rotate: 14deg;
+  filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.45));
+  user-select: none;
+  -webkit-user-select: none;
+  transition: scale 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+  animation: 3.6s ease-in-out infinite alternate stateVox;
+}
+
+.state-vox svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.state-vox:hover {
+  scale: 1.12;
+}
+
+@keyframes stateVox {
+  0% {
+    translate: 0 -10px;
+    rotate: 8deg;
+  }
+  100% {
+    translate: 0 12px;
+    rotate: 20deg;
+  }
+}
+
+.state .aside {
+  position: relative;
+  z-index: 2;
+  max-width: 26em;
+  margin: clamp(36px, 5vw, 64px) 0 0 auto;
+  font-size: clamp(1.3rem, 2.45vw, 2.3rem);
+  font-weight: 500;
+  line-height: 1.42;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
   color: var(--fg);
+}
+
+@media (max-width: 860px) {
+  .state .aside {
+    margin-left: 0;
+  }
+
+  .state-vox {
+    width: clamp(52px, 14vw, 96px);
+    top: -8px;
+    right: 4px;
+  }
+}
+
+/* Section 6: 5-Column Cycling Stack/Domain Slots (.marks) */
+.marks {
+  position: relative;
+  z-index: 1;
+  --bg: #0a0b09;
+  --fg: #f2f0e8;
+  --muted: #9b9d95;
+  background: #0a0b09;
+  color: var(--fg);
+  padding-block: clamp(40px, 5vw, 72px) clamp(64px, 8vw, 120px);
+}
+
+.marks-head {
+  display: grid;
+  text-align: center;
+  justify-items: center;
+  gap: 14px;
+  margin-bottom: clamp(20px, 3vw, 36px);
+}
+
+.marks-head p {
+  margin: 0;
+  letter-spacing: -0.01em;
+  color: var(--muted);
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.marks-count {
+  cursor: default;
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.marks-count:hover {
+  transform: none;
+}
+
+.marks-count i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--fg) 25%, transparent);
+  flex-shrink: 0;
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr));
+  gap: 8px;
+}
+
+.slot {
+  height: clamp(72px, 7vw, 96px);
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  padding-inline: 8px;
+  overflow: hidden;
+  transition: background 0.4s var(--ease);
+}
+
+.slot:hover {
+  background: color-mix(in srgb, var(--fg) 6%, transparent);
+}
+
+.wm {
+  display: block;
+  text-align: center;
+  white-space: nowrap;
+  line-height: 1;
+  font-family: var(--display);
+  letter-spacing: -0.035em;
+  color: var(--fg);
+  font-size: clamp(0.92rem, 1.9vw, 1.7rem);
+  font-weight: 600;
+  transition:
+    opacity 0.45s var(--ease),
+    filter 0.45s var(--ease),
+    transform 0.45s var(--ease);
+}
+
+.wm.alt {
+  color: color-mix(in srgb, var(--fg) 70%, transparent);
+  font-weight: 500;
+}
+
+.wm.out {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(12px);
+}
+
+.wm.in {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(-12px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .state-vox {
+    animation: none;
+  }
+
+  .wm {
+    transition: none;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1729,8 +1895,7 @@
   .cap-bento,
   .case-solution-grid,
   .about-page-intro,
-  .page-hero__split,
-  .milestone__grid {
+  .page-hero__split {
     grid-template-columns: 1fr;
   }
 
@@ -1899,10 +2064,6 @@
     grid-template-columns: 1fr;
   }
 
-  .milestone__badge-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
 
   .hero-copy h1.disp {
     font-size: clamp(1.72rem, 7.2vw, 2.05rem);
