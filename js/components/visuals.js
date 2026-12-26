@@ -358,14 +358,19 @@ export const renderCover = (cover, alt = '') => {
   return renderArchVisual(cover.variant);
 };
 
-export const renderLabPreview = (lab) => {
+export const renderLabPreview = (lab, options = {}) => {
+  const { showTopBar = true } = options;
+  const topBar = showTopBar
+    ? `<div class="arch-visual__top">
+          <span class="status-pill"><span class="status-dot"></span>${escapeHtml(lab.status)}</span>
+          <span class="arch-badge arch-badge--lime">${escapeHtml(lab.id)}</span>
+        </div>`
+    : '';
+
   if (lab.variant === 'python') {
     return `
       <div class="lab-visual">
-        <div class="arch-visual__top">
-          <span class="status-pill"><span class="status-dot"></span>${escapeHtml(lab.status)}</span>
-          <span class="arch-badge arch-badge--lime">${escapeHtml(lab.id)}</span>
-        </div>
+        ${topBar}
         <div class="lab-window">
           <div class="lab-panel">
             <div>
@@ -397,10 +402,7 @@ export const renderLabPreview = (lab) => {
 
   return `
     <div class="lab-visual">
-      <div class="arch-visual__top">
-        <span class="status-pill"><span class="status-dot"></span>${escapeHtml(lab.status)}</span>
-        <span class="arch-badge arch-badge--lime">${escapeHtml(lab.id)}</span>
-      </div>
+      ${topBar}
       <div class="lab-window">
         <div class="lab-panel">
           <div>

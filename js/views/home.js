@@ -12,6 +12,7 @@ import {
   renderHeroGlyph,
   renderEmoGlyph,
   renderGlyphSwapHeading,
+  renderLabTechIcon,
   renderSkillLogo,
   renderStamp,
   renderVoxelProp,
@@ -768,47 +769,47 @@ export const renderHome = () => {
     </section>
 
     <!-- 10. Labs (Open-Source Blueprints) -->
-    <section id="labs" class="sec x">
+    <section id="labs" class="sec labs x" aria-labelledby="labs-h">
       <div class="container">
-        <div class="labs-head reveal">
-          ${renderGlyphTitle(
-            [
-              { type: 'text', value: 'L' },
-              { type: 'glyph', name: 'clover' },
-              { type: 'text', value: 'BS.' },
-            ],
-            { tag: 'h2', sizeClass: 'disp-lg' }
-          )}
-          <p class="labs-lead">
-            Open-source blueprints and sandboxes where architecture ideas become working code. Free to fork and explore.
-          </p>
+        <div class="sec-head reveal reveal--mask">
+          ${renderGlyphSwapHeading('Labs', { tag: 'h2', id: 'labs-h', className: 'disp', underline: true })}
+        </div>
+        <p class="lx-lead reveal">
+          Open-source blueprints and sandboxes where architecture ideas become working code. Free to fork and explore.
+        </p>
+
+        <div class="lx" id="labs-list">
+          ${LABS.map((lab) => {
+            const slug = escapeHtml(lab.slug);
+            return `
+              <article class="lx-card">
+                <a class="lx-shot" href="/labs/${slug}" data-route aria-label="${escapeHtml(lab.title)}: ${escapeHtml(lab.subtitle)}">
+                  ${renderLabPreview(lab, { showTopBar: false })}
+                  <span class="lx-badge"><i aria-hidden="true"></i>${escapeHtml(lab.status)}</span>
+                </a>
+                <div class="lx-body">
+                  <span class="lx-n lab-mono">${escapeHtml(lab.eyebrow)}</span>
+                  <h3 class="lx-t"><a href="/labs/${slug}" data-route>${escapeHtml(lab.title)}</a></h3>
+                  <p class="lx-d">${escapeHtml(lab.description)}</p>
+                  <ul class="lx-stack" aria-label="Built with">
+                    ${lab.tags
+                      .map(
+                        (tag) =>
+                          `<li class="lx-tech" title="${escapeHtml(tag)}">${renderLabTechIcon(tag)}<span class="sr-only">${escapeHtml(tag)}</span></li>`
+                      )
+                      .join('')}
+                  </ul>
+                  <div class="lx-acts">
+                    <a href="/labs/${slug}" data-route class="pill pill--signal pill--sm">Read the lab →</a>
+                    <a href="${escapeHtml(lab.repoUrl)}" target="_blank" rel="noopener noreferrer" class="pill pill-line pill--sm">GitHub ↗</a>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('')}
         </div>
 
-        <div class="labs-grid reveal">
-          ${LABS.map(
-            (lab) => `
-            <article class="lab-card">
-              ${renderLabPreview(lab)}
-              <div class="lab-card__body">
-                <div class="lab-card__eyebrow">${escapeHtml(lab.eyebrow)}</div>
-                <h3 class="lab-card__title">${escapeHtml(lab.title)}</h3>
-                <p class="lab-card__desc">${escapeHtml(lab.description)}</p>
-                <div class="lab-card__tags">
-                  ${lab.tags.map((t) => `<span class="pill pill--tag">${escapeHtml(t)}</span>`).join('')}
-                </div>
-                <div class="lab-card__actions">
-                  <a href="/labs/${escapeHtml(lab.slug)}" data-route class="pill pill--signal pill--sm">Read the lab ${glyph('arrowRight')}</a>
-                  <a href="${escapeHtml(lab.repoUrl)}" target="_blank" rel="noopener noreferrer" class="pill pill--outline pill--sm">GitHub ↗</a>
-                </div>
-              </div>
-            </article>
-          `
-          ).join('')}
-        </div>
-
-        <div class="labs-footer">
-          <a href="/labs" data-route class="pill pill--outline">Explore Labs ${glyph('arrowRight')}</a>
-        </div>
+        <p class="lx-more"><a href="/labs" data-route class="pill pill-lg pill-line">Explore Labs →</a></p>
       </div>
     </section>
   `;

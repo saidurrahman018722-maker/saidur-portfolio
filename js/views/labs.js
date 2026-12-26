@@ -1,5 +1,5 @@
 import { LABS, getLabBySlug } from '../data/labs.js';
-import { glyph, renderGlyphTitle, escapeHtml } from '../components/glyphs.js';
+import { glyph, renderGlyphTitle, renderLabTechIcon, escapeHtml } from '../components/glyphs.js';
 import { renderLabPreview } from '../components/visuals.js';
 
 export const renderLabs = () => {
@@ -24,28 +24,37 @@ export const renderLabs = () => {
       </div>
     </section>
 
-    <section class="sec sec--tight x">
+    <section class="sec sec--tight labs x">
       <div class="container">
-        <div class="labs-grid">
-          ${LABS.map(
-            (lab) => `
-            <article class="lab-card">
-              ${renderLabPreview(lab)}
-              <div class="lab-card__body">
-                <div class="lab-card__eyebrow">${escapeHtml(lab.eyebrow)}</div>
-                <h2 class="lab-card__title">${escapeHtml(lab.title)}</h2>
-                <p class="lab-card__desc">${escapeHtml(lab.description)}</p>
-                <div class="lab-card__tags">
-                  ${lab.tags.map((t) => `<span class="pill pill--tag">${escapeHtml(t)}</span>`).join('')}
+        <div class="lx">
+          ${LABS.map((lab) => {
+            const slug = escapeHtml(lab.slug);
+            return `
+              <article class="lx-card">
+                <a class="lx-shot" href="/labs/${slug}" data-route aria-label="${escapeHtml(lab.title)}: ${escapeHtml(lab.subtitle)}">
+                  ${renderLabPreview(lab, { showTopBar: false })}
+                  <span class="lx-badge"><i aria-hidden="true"></i>${escapeHtml(lab.status)}</span>
+                </a>
+                <div class="lx-body">
+                  <span class="lx-n lab-mono">${escapeHtml(lab.eyebrow)}</span>
+                  <h2 class="lx-t"><a href="/labs/${slug}" data-route>${escapeHtml(lab.title)}</a></h2>
+                  <p class="lx-d">${escapeHtml(lab.description)}</p>
+                  <ul class="lx-stack" aria-label="Built with">
+                    ${lab.tags
+                      .map(
+                        (tag) =>
+                          `<li class="lx-tech" title="${escapeHtml(tag)}">${renderLabTechIcon(tag)}<span class="sr-only">${escapeHtml(tag)}</span></li>`
+                      )
+                      .join('')}
+                  </ul>
+                  <div class="lx-acts">
+                    <a href="/labs/${slug}" data-route class="pill pill--signal pill--sm">Read the lab →</a>
+                    <a href="${escapeHtml(lab.repoUrl)}" target="_blank" rel="noopener noreferrer" class="pill pill-line pill--sm">GitHub ↗</a>
+                  </div>
                 </div>
-                <div class="lab-card__actions">
-                  <a href="/labs/${escapeHtml(lab.slug)}" data-route class="pill pill--signal pill--sm">Read the lab ${glyph('arrowRight')}</a>
-                  <a href="${escapeHtml(lab.repoUrl)}" target="_blank" rel="noopener noreferrer" class="pill pill--outline pill--sm">GitHub ↗</a>
-                </div>
-              </div>
-            </article>
-          `
-          ).join('')}
+              </article>
+            `;
+          }).join('')}
         </div>
       </div>
     </section>

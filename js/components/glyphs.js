@@ -766,3 +766,35 @@ export const renderSkillLogo = (skillName) => {
   return SKILL_LOGOS[key] || FALLBACK_SKILL_LOGO;
 };
 
+/* ==========================================================================
+   Circular .lx-tech SVG Icons (Segment 6 — Labs Hover Cards)
+   Crisp 24x24 fill="currentColor" icons for every tag in js/data/labs.js
+   ========================================================================== */
+
+export const LAB_TECH_ICONS = {
+  'apache kafka': `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M9 2.1a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 1 0 0-4.8zm0 1.3a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 1 1 0-2.2zm0 5.8a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 1 0 0-5.6zm0 1.5a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 1 1 0-2.6zm0 6.4a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 1 0 0-4.8zm0 1.3a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 1 1 0-2.2zm7.2-13a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 1 0 0-4.8zm0 1.3a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 1 1 0-2.2zm0 7.1a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 1 0 0-4.8zm0 1.3a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 1 1 0-2.2z"/><path d="M9 6.7v2.7M9 14.6v2.7M11.3 10.6l2.9-1.7M11.3 13.4l2.9 1.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+
+  'node.js': `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2l8.66 5v10L12 22l-8.66-5V7L12 2zm0 4l5.2 3v6L12 18l-5.2-3V9L12 6zm0 3.2l2.42 1.4v2.8L12 14.8l-2.42-1.4v-2.8L12 9.2z"/></svg>`,
+
+  typescript: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.5 2h13A3.5 3.5 0 0 1 22 5.5v13a3.5 3.5 0 0 1-3.5 3.5h-13A3.5 3.5 0 0 1 2 18.5v-13A3.5 3.5 0 0 1 5.5 2zm.3 8.5h6.8v1.7h-2.5v7.1H8.3v-7.1H5.8v-1.7zm13.8 1.8l-1.4.8c-.3-.5-.8-.8-1.4-.8-.6 0-1 .3-1 .7s.3.7 1.1 1l.7.2c1.4.5 2.1 1.2 2.1 2.4 0 1.5-1.2 2.5-3 2.5-1.6 0-2.7-.7-3.2-1.9l1.4-.8c.3.7.9 1.1 1.8 1.1.7 0 1.2-.3 1.2-.8 0-.5-.3-.8-1.2-1.1l-.7-.2c-1.3-.4-2-1.1-2-2.3 0-1.4 1.1-2.4 2.7-2.4 1.3 0 2.3.5 2.9 1.6z"/></svg>`,
+
+  'pl/pgsql': `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 3C7.03 3 3 4.57 3 6.5v11C3 19.43 7.03 21 12 21s9-1.57 9-3.5v-11C21 4.57 16.97 3 12 3zm0 2c3.87 0 7 .98 7 1.5S15.87 8 12 8 5 7.02 5 6.5 8.13 5 12 5zm-7 4.2c1.7.95 4.2 1.5 7 1.5s5.3-.55 7-1.5v2.3c0 .52-3.13 1.5-7 1.5s-7-.98-7-1.5V9.2zm0 5c1.7.95 4.2 1.5 7 1.5s5.3-.55 7-1.5v2.3c0 .52-3.13 1.5-7 1.5s-7-.98-7-1.5v-2.3z"/></svg>`,
+
+  'pub/sub': `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 10a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm13.5-5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm0 11a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/><path d="M7.2 11.4l9.1-3.8-.7-1.7-9.1 3.8.7 1.7zm0 2.2l9.1 3.8-.7 1.7-9.1-3.8.7-1.7z"/></svg>`,
+
+  python: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.9 2.5c-4.4 0-4.1 1.9-4.1 1.9v2h4.2v.6H6.1S3 6.6 3 11.1c0 4.5 2.7 4.3 2.7 4.3h1.6v-2.1s-.1-2.7 2.6-2.7h4.3s2.4 0 2.4-2.3V4.8s.4-2.3-4.7-2.3zm-2.3 1.3a.85.85 0 1 1 0 1.7.85.85 0 0 1 0-1.7zm2.5 17.7c4.4 0 4.1-1.9 4.1-1.9v-2H12v-.6h5.9s3.1.4 3.1-4.1c0-4.5-2.7-4.3-2.7-4.3h-1.6v2.1s.1 2.7-2.6 2.7H9.8s-2.4 0-2.4 2.3v3.5s-.4 2.3 4.7 2.3zm2.3-1.3a.85.85 0 1 1 0-1.7.85.85 0 0 1 0 1.7z"/></svg>`,
+
+  'machine learning': `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4a2.2 2.2 0 1 0 0 4.4A2.2 2.2 0 0 0 5 4zm0 5.8a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4zm0 5.8a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4zm7-9.6a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4zm0 7.6a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4zm7-3.8a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8z"/><path d="M6.8 6.8l3.6 1.2M6.8 11.8l3.6-2.7M6.8 12.2l3.6 2.7M6.8 17.2l3.6-1.2M13.8 8.8l3.4 2.5M13.8 15.2l3.4-2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+
+  'ai prototypes': `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.5 2.5l2 5.2 5.2 2-5.2 2-2 5.2-2-5.2-5.2-2 5.2-2 2-5.2zm7.5 11l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7z"/></svg>`,
+
+  'data prep': `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h15A1.5 1.5 0 0 1 21 4.5v2.2a1.5 1.5 0 0 1-.44 1.06L14.5 13.82v5.43a1.5 1.5 0 0 1-.83 1.34l-2.8 1.4A1 1 0 0 1 9.5 21.1v-7.28L3.44 7.76A1.5 1.5 0 0 1 3 6.7V4.5z"/></svg>`,
+};
+
+const FALLBACK_LAB_TECH_ICON = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 7.1L22 12l-7.1 2.9L12 22l-2.9-7.1L2 12l7.1-2.9L12 2z"/></svg>`;
+
+export const renderLabTechIcon = (tagName) => {
+  const key = String(tagName ?? '').trim().toLowerCase();
+  return LAB_TECH_ICONS[key] || FALLBACK_LAB_TECH_ICON;
+};
+
