@@ -723,3 +723,46 @@ const VOXEL_PROPS = {
  */
 export const renderVoxelProp = (name) => VOXEL_PROPS[name] || VOXEL_PROPS.sparkle;
 
+/* ==========================================================================
+   Monochrome Brand / Tool SVG Icons (Segment 4 — .skills Marquee Strip)
+   ========================================================================== */
+
+export const SKILL_LOGOS = {
+  typescript: `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.5 2h13A3.5 3.5 0 0 1 22 5.5v13a3.5 3.5 0 0 1-3.5 3.5h-13A3.5 3.5 0 0 1 2 18.5v-13A3.5 3.5 0 0 1 5.5 2zm.3 8.5h6.8v1.7h-2.5v7.1H8.3v-7.1H5.8v-1.7zm13.8 1.8l-1.4.8c-.3-.5-.8-.8-1.4-.8-.6 0-1 .3-1 .7s.3.7 1.1 1l.7.2c1.4.5 2.1 1.2 2.1 2.4 0 1.5-1.2 2.5-3 2.5-1.6 0-2.7-.7-3.2-1.9l1.4-.8c.3.7.9 1.1 1.8 1.1.7 0 1.2-.3 1.2-.8 0-.5-.3-.8-1.2-1.1l-.7-.2c-1.3-.4-2-1.1-2-2.3 0-1.4 1.1-2.4 2.7-2.4 1.3 0 2.3.5 2.9 1.6z"/></svg>`,
+
+  'node.js': `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2l8.66 5v10L12 22l-8.66-5V7L12 2zm0 4l5.2 3v6L12 18l-5.2-3V9L12 6zm0 3.2l2.42 1.4v2.8L12 14.8l-2.42-1.4v-2.8L12 9.2z"/></svg>`,
+
+  'express 5': `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.6 13.3H4.8c.2 2 1.5 3.2 3.3 3.2 1.2 0 2.1-.5 2.7-1.3l1.3.9c-.9 1.2-2.2 1.9-4 1.9-3 0-5-2.1-5-5.1S5 7.8 8 7.8c2.8 0 4.6 2 4.6 4.8v.7zm-1.7-1.4c-.2-1.6-1.2-2.6-2.8-2.6-1.5 0-2.6 1-2.9 2.6h5.7zm11.2 5.9h-2l-2.3-3.5-2.3 3.5h-2l3.3-4.9-3.1-4.7h2l2.1 3.3 2.1-3.3h2l-3.1 4.7 3.3 4.9z"/></svg>`,
+
+  'react 19': `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="2.1"/><ellipse cx="12" cy="12" rx="10" ry="3.8" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(60 12 12)" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(120 12 12)" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`,
+
+  postgresql: `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M17.2 4.4c-1.5 0-2.8.7-3.6 1.5-.5-.2-1-.3-1.6-.3s-1.1.1-1.6.3c-.8-.8-2.1-1.5-3.6-1.5C4.2 4.4 2.4 6.7 2.4 9.6c0 2.7 1.3 5 3.3 5.7.5 1 1.4 1.8 2.5 2.2l-.4 1.5 1.4-.7c.5.1 1 .2 1.5.2v2c0 1.4 1 2.3 2.3 2.3 1.1 0 1.9-.6 2.2-1.5.1-.4-.3-.7-.7-.5-.3.2-.7.2-1 .2-.5 0-.8-.3-.8-.9v-2.1c.5 0 1-.1 1.5-.2l1.4.7-.4-1.5c1.1-.4 2-1.2 2.5-2.2 2-.7 3.3-3 3.3-5.7 0-2.9-1.8-5.2-4.4-5.2zM9.6 8.6a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm4.8 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>`,
+
+  prisma: `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M21.2 17.4L13.1 2.6c-.4-.8-1.5-.8-2 0L2.8 16.5c-.3.5-.3 1.1 0 1.6l2.9 4.5c.4.6 1.1.9 1.8.7l12.8-3.9c1-.3 1.5-1.4.9-2zm-8.9-11.2l6.2 11.4-8.8 2.7 2.6-14.1z"/></svg>`,
+
+  'apache kafka': `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M9 2.1a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 1 0 0-4.8zm0 1.3a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 1 1 0-2.2zm0 5.8a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 1 0 0-5.6zm0 1.5a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 1 1 0-2.6zm0 6.4a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 1 0 0-4.8zm0 1.3a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 1 1 0-2.2zm7.2-13a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 1 0 0-4.8zm0 1.3a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 1 1 0-2.2zm0 7.1a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 1 0 0-4.8zm0 1.3a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 1 1 0-2.2z"/><path d="M9 6.7v2.7M9 14.6v2.7M11.3 10.6l2.9-1.7M11.3 13.4l2.9 1.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+
+  redis: `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 4.4l8.5 3.4L12 11.2 3.5 7.8 12 4.4zm0 2l-2.1 1.4 2.1 1.4 2.1-1.4L12 6.4zm0 8.1l8.5-3.4v2.1L12 16.6l-8.5-3.4v-2.1l8.5 3.4zm0 3.7l8.5-3.4v2.1L12 20.3l-8.5-3.4v-2.1l8.5 3.4z"/></svg>`,
+
+  'socket.io': `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20zm0 2.4a7.6 7.6 0 1 1 0 15.2 7.6 7.6 0 1 1 0-15.2z"/><path d="M14.6 6.4L8.3 11.4h4.1l2.2-5zM9.4 17.6l6.3-5h-4.1l-2.2 5z"/></svg>`,
+
+  pytorch: `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.66 8.14l-1.84 1.84a5.4 5.4 0 1 1-7.64 0L12 6.16V2.4L6.34 8.14a8 8 0 1 0 11.32 0zM15.1 4.95a1.35 1.35 0 1 0 0 2.7 1.35 1.35 0 1 0 0-2.7z"/></svg>`,
+
+  docker: `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M5 10.2h2.4v2.2H5zm3 0h2.4v2.2H8zm3 0h2.4v2.2H11zm3 0h2.4v2.2H14zm-6-2.8h2.4v2.2H8zm3 0h2.4v2.2H11zm3 0h2.4v2.2H14zm-3-2.8h2.4v2.2H11zm11.2 9.2c-.6-.4-1.8-.5-2.7-.3-.2-1.3-1-2.3-1.9-3l-.4-.3-.3.5c-.5.8-.7 1.8-.5 2.8-.6.3-1.3.4-2 .4H2.4c-.2 2.4.5 4.5 1.8 6.1 1.4 1.6 3.5 2.5 6.2 2.5 5 0 8.6-2.3 10.4-6.6.7 0 2 .1 2.7-1.2.1-.2.2-.6-.1-.9-.4-.3-.7-.4-1.2-.3zM6.5 15.8a.7.7 0 1 0 0 1.4.7.7 0 0 0 0-1.4z"/></svg>`,
+
+  'three.js': `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M4.2 3.2L20.8 7.6 8.6 20.8z"/><path d="M12.5 5.4l2.2 8.8L6.4 12z"/><path d="M8.35 4.3l1.1 4.4-4.15-1.1z"/></g></svg>`,
+
+  zod: `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2l10 5.5v9L12 22 2 16.5v-9L12 2zm-4.4 5.5v2.1h5.6l-5.8 5.2v2.2h9.2v-2.1H11l5.8-5.2V7.5H7.6z"/></svg>`,
+
+  stripe: `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.5 2h13A3.5 3.5 0 0 1 22 5.5v13a3.5 3.5 0 0 1-3.5 3.5h-13A3.5 3.5 0 0 1 2 18.5v-13A3.5 3.5 0 0 1 5.5 2zm5.6 7.1c0-.7.6-1 1.5-1 1.3 0 2.9.4 4.2 1.1V6.1c-1.4-.6-2.8-.8-4.2-.8-3.4 0-5.7 1.8-5.7 4.7 0 4.6 6.3 3.9 6.3 5.9 0 .8-.7 1.1-1.7 1.1-1.5 0-3.4-.6-4.9-1.4v3.2c1.6.7 3.3 1 4.9 1 3.5 0 5.9-1.7 5.9-4.7 0-4.9-6.3-4-6.3-6z"/></svg>`,
+
+  razorpay: `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.4 2.4L11.7 12l4.8-3.1-3.5 12.7h4.2L22 2.4h-7.6zm-6 8.3L3 21.6h4.4l3.5-7.4-2.5-3.5z"/></svg>`,
+};
+
+const FALLBACK_SKILL_LOGO = `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 7.1L22 12l-7.1 2.9L12 22l-2.9-7.1L2 12l7.1-2.9L12 2z"/></svg>`;
+
+export const renderSkillLogo = (skillName) => {
+  const key = String(skillName ?? '').trim().toLowerCase();
+  return SKILL_LOGOS[key] || FALLBACK_SKILL_LOGO;
+};
+

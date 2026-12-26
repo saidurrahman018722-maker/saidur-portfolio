@@ -1,6 +1,11 @@
 import { PROFILE } from '../data/profile.js';
 import { CAPABILITIES } from '../data/capabilities.js';
-import { PROJECTS, PROJECT_CATEGORIES, countProjectsByCategory } from '../data/projects.js';
+import {
+  PROJECTS,
+  PROJECT_CATEGORIES,
+  countProjectsByCategory,
+  getProjectBySlug,
+} from '../data/projects.js';
 import { LABS } from '../data/labs.js';
 import {
   glyph,
@@ -9,6 +14,7 @@ import {
   renderGlyphSwapHeading,
   renderGlyphInline,
   renderGlyphTitle,
+  renderSkillLogo,
   renderStamp,
   renderVoxelProp,
   SPIN_GLYPHS,
@@ -68,6 +74,10 @@ export const renderHome = () => {
   const firstCap = CAPABILITIES[0];
   const repeatedDomains = [...PROFILE.domains, ...PROFILE.domains];
   const repeatedSkills = [...PROFILE.skillsStrip, ...PROFILE.skillsStrip];
+
+  const skillsTrackMarkup = PROFILE.skillsStrip
+    .map((skill) => `<li>${renderSkillLogo(skill)}<span>${escapeHtml(skill)}</span></li>`)
+    .join('');
 
   const repeatedWaveMarkup = escapeHtml(PROFILE.waveText.repeat(3)).replaceAll(
     '✳',
@@ -228,69 +238,82 @@ export const renderHome = () => {
     </section>
 
     <!-- 7. Interactive Capabilities Bento -->
-    <section id="capabilities" class="sec x">
+    <section class="x" id="capabilities" aria-labelledby="cap-h">
       <div class="container">
-        <div class="cap-head reveal">
-          ${renderGlyphTitle(
-            [
-              { type: 'text', value: 'WHAT I ' },
-              { type: 'glyph', name: 'clover' },
-              { type: 'text', value: 'UILD' },
-            ],
-            { tag: 'h2', sizeClass: 'disp-lg' }
-          )}
-          <a href="/capabilities" data-route class="pill pill--outline pill--sm">All capabilities ${glyph('arrowRight')}</a>
+        <div class="cap-head">
+          <div class="reveal reveal--mask">
+            ${renderGlyphSwapHeading('What I build', { tag: 'h2', id: 'cap-h', className: 'disp cap-title', underline: true })}
+          </div>
+          <a href="/capabilities" data-route class="pill pill--outline pill--sm reveal">All capabilities ${glyph('arrowRight')}</a>
         </div>
-
-        <div class="cap-bento reveal">
-          <div class="cap-grid" role="tablist" aria-label="Engineering capabilities">
+        <div class="capx" id="capx">
+          <div class="cap-tiles">
             ${CAPABILITIES.map(
               (c, i) => `
               <button
                 type="button"
-                role="tab"
-                aria-selected="${i === 0 ? 'true' : 'false'}"
-                data-cap-id="${escapeHtml(c.id)}"
-                class="cap-tile ${i === 0 ? 'is-active' : ''}"
+                class="cap-tile"
+                id="cap-b${i}"
+                aria-controls="cap-p${i}"
+                aria-expanded="${i === 0 ? 'true' : 'false'}"
               >
-                <span class="cap-tile__icon">${glyph(c.icon)}</span>
-                <span class="cap-tile__title">${escapeHtml(c.shortTitle).replaceAll('\n', '<br />')}</span>
+                ${renderEmoGlyph(c.icon)}
+                <span class="cap-tile-t">${escapeHtml(c.title)}</span>
               </button>
             `
             ).join('')}
           </div>
-
-          <div class="cap-detail" role="tabpanel" id="cap-detail-panel">
-            <div class="cap-detail__body" id="cap-detail-body">
-              <div class="cap-detail__badge" id="cap-detail-icon">${glyph(firstCap.icon)}</div>
-              <h3 class="cap-detail__title" id="cap-detail-title">${escapeHtml(firstCap.title)}</h3>
-              <p class="cap-detail__desc" id="cap-detail-desc">${escapeHtml(firstCap.description)}</p>
-              <div class="cap-detail__tools" id="cap-detail-tools">
-                ${firstCap.tools.map((t) => `<span class="cap-detail__tool">${escapeHtml(t)}</span>`).join('')}
-              </div>
-            </div>
-            <div class="cap-detail__art">
-              <img src="/assets/capability_builder.png" alt="3D illustration of Saidur assembling modular UI blocks and neural nodes" />
-            </div>
+          <div class="cap-cards">
+            ${CAPABILITIES.map((c, i) => {
+              const seenProjects = c.seenIn
+                .map((slug) => getProjectBySlug(slug))
+                .filter(Boolean);
+              return `
+                <section
+                  class="cap-card"
+                  id="cap-p${i}"
+                  aria-labelledby="cap-b${i}"${i === 0 ? '' : ' hidden'}
+                >
+                  <img
+                    class="cap-card-char"
+                    src="/assets/capability_builder.png"
+                    alt="3D illustration of Saidur assembling modular UI blocks and neural nodes"
+                  />
+                  <div class="cap-card-emo" aria-hidden="true">
+                    ${renderEmoGlyph(c.icon)}
+                  </div>
+                  <h3 class="cap-card-h">${escapeHtml(c.title)}</h3>
+                  <p class="cap-card-d">${escapeHtml(c.description)}</p>
+                  <div class="cap-card-tags">
+                    ${c.tools.map((tool) => `<span class="pill">${escapeHtml(tool)}</span>`).join('')}
+                  </div>
+                  <div class="cap-card-work">
+                    <span class="cap-card-seen">Seen in</span>
+                    ${seenProjects
+                      .map(
+                        (proj) =>
+                          `<a href="/work/${escapeHtml(proj.slug)}" data-route class="pill pill-solid pill--sm"><span>${escapeHtml(proj.title)}</span><span class="arr" aria-hidden="true">${glyph('arrowNe')}</span></a>`
+                      )
+                      .join('')}
+                  </div>
+                </section>
+              `;
+            }).join('')}
           </div>
         </div>
       </div>
     </section>
 
     <!-- 8. Full-Bleed Inverted Acid-Lime Skills Marquee -->
-    <section class="skills-strip x" aria-label="Tools and technologies">
-      <div class="marquee marquee--bleed" style="--speed:28s">
-        <div class="marquee__track">
-          ${repeatedSkills
-            .map(
-              (skill) => `
-              <span class="skills-strip__item">
-                <span>${escapeHtml(skill)}</span>
-                <span class="skills-strip__sep">${glyph('diamond')}</span>
-              </span>
-            `
-            )
-            .join('')}
+    <section class="x skills-sec" aria-label="Tools I work with">
+      <div class="skills reveal" id="skills">
+        <div class="lm-row">
+          <ul class="lm-track">
+            ${skillsTrackMarkup}
+          </ul>
+          <ul class="lm-track" aria-hidden="true">
+            ${skillsTrackMarkup}
+          </ul>
         </div>
       </div>
     </section>
@@ -1193,39 +1216,58 @@ export const renderHome = () => {
     }
 
     // 3. Interactive Capabilities Bento switcher
-    const capButtons = Array.from(root.querySelectorAll('.cap-tile'));
-    const capBody = root.querySelector('#cap-detail-body');
-    const capIcon = root.querySelector('#cap-detail-icon');
-    const capTitle = root.querySelector('#cap-detail-title');
-    const capDesc = root.querySelector('#cap-detail-desc');
-    const capTools = root.querySelector('#cap-detail-tools');
+    const capTiles = Array.from(root.querySelectorAll('#capx .cap-tile'));
+    const capCards = Array.from(root.querySelectorAll('#capx .cap-card'));
+    if (capTiles.length && capCards.length) {
+      const hoverDesktopMQ = window.matchMedia('(hover: hover) and (min-width: 861px)');
+      let activeIndex = 0;
 
-    capButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const cap = CAPABILITIES.find((c) => c.id === btn.dataset.capId);
-        if (!cap || btn.classList.contains('is-active')) return;
-
-        capButtons.forEach((b) => {
-          b.classList.remove('is-active');
-          b.setAttribute('aria-selected', 'false');
+      const setActiveCap = (idx) => {
+        if (idx < 0 || idx >= capCards.length) return;
+        activeIndex = idx;
+        capTiles.forEach((tile, i) => {
+          tile.setAttribute('aria-expanded', String(i === idx));
         });
-        btn.classList.add('is-active');
-        btn.setAttribute('aria-selected', 'true');
+        capCards.forEach((card, i) => {
+          card.hidden = i !== idx;
+        });
+      };
 
-        capBody?.classList.add('is-swapping');
-        setTimeout(() => {
-          if (capIcon) capIcon.innerHTML = glyph(cap.icon);
-          if (capTitle) capTitle.textContent = cap.title;
-          if (capDesc) capDesc.textContent = cap.description;
-          if (capTools) {
-            capTools.innerHTML = cap.tools
-              .map((t) => `<span class="cap-detail__tool">${escapeHtml(t)}</span>`)
-              .join('');
+      setActiveCap(activeIndex);
+
+      capTiles.forEach((tile, i) => {
+        const onClick = () => {
+          setActiveCap(i);
+          if (!hoverDesktopMQ.matches) {
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            capCards[i]?.scrollIntoView({
+              block: 'nearest',
+              behavior: prefersReducedMotion ? 'auto' : 'smooth',
+            });
           }
-          capBody?.classList.remove('is-swapping');
-        }, 140);
+        };
+
+        const onPointerEnter = () => {
+          if (hoverDesktopMQ.matches) {
+            setActiveCap(i);
+          }
+        };
+
+        const onFocus = () => {
+          setActiveCap(i);
+        };
+
+        tile.addEventListener('click', onClick);
+        tile.addEventListener('pointerenter', onPointerEnter);
+        tile.addEventListener('focus', onFocus);
+
+        cleanups.push(() => {
+          tile.removeEventListener('click', onClick);
+          tile.removeEventListener('pointerenter', onPointerEnter);
+          tile.removeEventListener('focus', onFocus);
+        });
       });
-    });
+    }
 
     // 4. Works category filter + year scramble micro-interaction
     const filterGroup = root.querySelector('#home-filter-group');
