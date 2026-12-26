@@ -42,7 +42,7 @@ const isOverlayBlocked = () => {
     return true;
   }
   const lightbox = document.getElementById('lightbox-modal');
-  if (lightbox && !lightbox.hidden) {
+  if (lightbox && (lightbox.open || document.documentElement.classList.contains('slb-open'))) {
     return true;
   }
   const curtain = document.getElementById('curtain');

@@ -5,6 +5,7 @@ import { renderCapabilities } from './views/capabilities.js';
 import { renderAbout } from './views/about.js';
 import { renderLabs, renderLabDetail } from './views/labs.js';
 import { renderInquire } from './views/inquire.js';
+import { closeLightbox } from './components/lightbox.js';
 import { scrollToTarget, pauseSmoothScroll, resumeSmoothScroll } from './lib/smoothScroll.js';
 
 let currentCleanup = null;
@@ -55,7 +56,13 @@ export const mountRoute = (pathname, hash = '') => {
   const app = document.getElementById('app');
   if (!app) return;
 
-  document.documentElement.classList.remove('menu-open', 'face-open', 'kt-pinned');
+  document.documentElement.classList.remove('menu-open', 'face-open', 'kt-pinned', 'slb-open');
+  const lightbox = document.getElementById('lightbox-modal');
+  if (lightbox && lightbox.open) {
+    closeLightbox({ restoreFocus: false });
+  } else if (lightbox && typeof lightbox.close === 'function' && lightbox.hasAttribute('open')) {
+    lightbox.close();
+  }
 
   if (typeof currentCleanup === 'function') {
     currentCleanup();

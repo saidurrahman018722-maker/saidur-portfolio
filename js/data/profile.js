@@ -32,6 +32,17 @@ export const PROFILE = {
     'REST & Prisma APIs',
   ],
 
+  industries: [
+    'Real-Time Systems',
+    'Fintech',
+    'AI & Vision',
+    'Distributed Kafka',
+    'E-Commerce',
+    'WebGL 3D',
+    'Developer Tools',
+    'SaaS',
+  ],
+
   slotMarks: [
     'ChatWave',
     'Kafka Mesh',

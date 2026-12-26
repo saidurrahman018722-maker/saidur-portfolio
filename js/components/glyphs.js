@@ -798,3 +798,123 @@ export const renderLabTechIcon = (tagName) => {
   return LAB_TECH_ICONS[key] || FALLBACK_LAB_TECH_ICON;
 };
 
+/* ==========================================================================
+   Subpage Live Glyph-Swap Heading Controller ([data-gs]) & Toolbox Icons
+   ========================================================================== */
+
+export const initGlyphSwapHeadings = (root) => {
+  if (!root || typeof window === 'undefined') return () => {};
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const gsHeadings = Array.from(root.querySelectorAll('[data-gs]'));
+  if (!gsHeadings.length || reduceMotion) return () => {};
+
+  const activeHeadings = new Set();
+  const gsTimers = new Set();
+
+  const swapOneLetter = (heading) => {
+    if (!heading.isConnected) {
+      activeHeadings.delete(heading);
+      return;
+    }
+    if (heading.querySelector('.g.sw')) return;
+
+    const fontSize = Number.parseFloat(getComputedStyle(heading).fontSize) || 16;
+    const candidates = Array.from(heading.querySelectorAll('.g')).filter(
+      (el) =>
+        /[a-z0-9]/i.test(el.textContent || '') &&
+        el.getBoundingClientRect().width >= 0.5 * fontSize
+    );
+    if (!candidates.length) return;
+
+    const target = candidates[Math.floor(Math.random() * candidates.length)];
+    const glyphName = SWAP_GLYPHS[Math.floor(Math.random() * SWAP_GLYPHS.length)];
+    target.classList.add('sw');
+    target.insertAdjacentHTML(
+      'beforeend',
+      renderHeroGlyph(glyphName, { spin: SPIN_GLYPHS.has(glyphName), extraClass: 'gs-g' })
+    );
+
+    const tid = setTimeout(() => {
+      gsTimers.delete(tid);
+      target.classList.remove('sw');
+      target.querySelector('.gs-g')?.remove();
+    }, 560);
+    gsTimers.add(tid);
+  };
+
+  let gsObserver = null;
+  if ('IntersectionObserver' in window) {
+    gsObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          activeHeadings.add(entry.target);
+        } else {
+          activeHeadings.delete(entry.target);
+        }
+      });
+    });
+    gsHeadings.forEach((h) => gsObserver.observe(h));
+  } else {
+    gsHeadings.forEach((h) => activeHeadings.add(h));
+  }
+
+  const gsInterval = setInterval(() => {
+    if (document.hidden) return;
+    activeHeadings.forEach(swapOneLetter);
+  }, 700);
+
+  return () => {
+    clearInterval(gsInterval);
+    gsTimers.forEach((tid) => clearTimeout(tid));
+    gsTimers.clear();
+    gsObserver?.disconnect();
+    activeHeadings.clear();
+    gsHeadings.forEach((h) => {
+      h.querySelectorAll('.g.sw').forEach((el) => {
+        el.classList.remove('sw');
+        el.querySelector('.gs-g')?.remove();
+      });
+    });
+  };
+};
+
+const TOOL_ICONS = {
+  vite: `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.2 4.1L12.6 19.6a.7.7 0 0 1-1.2 0L2.8 4.1a.7.7 0 0 1 .7-1l8.5 1.5 8.5-1.5a.7.7 0 0 1 .7 1zm-5.1-1.3l-4.2 8.2V6.3l4.2-3.5z"/></svg>`,
+  gsap: `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 8.5 12h-4.1a5 5 0 1 1-1.2-6.5l2.7-2.7A8.9 8.9 0 0 0 12 3zm3 7.5h6v3h-6v-3z"/></svg>`,
+  zustand: `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="7.5" r="2.5"/><ellipse cx="12" cy="14" rx="6.5" ry="5.5"/><circle cx="10" cy="13" r="1" fill="#10110f"/><circle cx="14" cy="13" r="1" fill="#10110f"/></svg>`,
+  'vanilla css': `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16l-1.5 15.5L12 21l-6.5-2.5L4 3zm3.6 4.5l.3 2.5h5.8l-.2 2.2-1.5.5-1.5-.5-.1-1H7.9l.3 3.2L12 16l3.8-1.4.6-6.9H7.6z"/></svg>`,
+  rest: `<svg class="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5M13.5 5l-3 14"/></svg>`,
+  'jwt / otp': `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H5.5A1.5 1.5 0 0 0 4 11.5v8A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 18.5 10H17V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9zm3 3.2a1.8 1.8 0 0 1 1 3.3V18h-2v-1.5a1.8 1.8 0 0 1 1-3.3z"/></svg>`,
+  nodemailer: `<svg class="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>`,
+  'neon db': `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11zm3.5 1.5v8h2.2v-4.7l4.6 4.7h2.2V8h-2.2v4.7L9.7 8H7.5z"/></svg>`,
+  sql: `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 3C7.03 3 3 4.57 3 6.5v11C3 19.43 7.03 21 12 21s9-1.57 9-3.5v-11C21 4.57 16.97 3 12 3zm0 2c3.87 0 7 .98 7 1.5S15.87 8 12 8 5 7.02 5 6.5 8.13 5 12 5zm-7 4.2c1.7.95 4.2 1.5 7 1.5s5.3-.55 7-1.5v2.3c0 .52-3.13 1.5-7 1.5s-7-.98-7-1.5V9.2zm0 5c1.7.95 4.2 1.5 7 1.5s5.3-.55 7-1.5v2.3c0 .52-3.13 1.5-7 1.5s-7-.98-7-1.5v-2.3z"/></svg>`,
+  'transfer learning': `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4a2.2 2.2 0 1 0 0 4.4A2.2 2.2 0 0 0 5 4zm0 5.8a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4zm0 5.8a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4zm7-9.6a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4zm0 7.6a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4zm7-3.8a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8z"/><path d="M6.8 6.8l3.6 1.2M6.8 11.8l3.6-2.7M6.8 12.2l3.6 2.7M6.8 17.2l3.6-1.2M13.8 8.8l3.4 2.5M13.8 15.2l3.4-2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+  'rest inference': `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.5 2.5l2 5.2 5.2 2-5.2 2-2 5.2-2-5.2-5.2-2 5.2-2 2-5.2zm7.5 11l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1 1.1-2.7z"/></svg>`,
+  jupyter: `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="4.2" fill="none" stroke="currentColor" stroke-width="1.8" transform="rotate(-24 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4.2" fill="none" stroke="currentColor" stroke-width="1.8" transform="rotate(24 12 12)"/><circle cx="17.5" cy="5.5" r="2"/><circle cx="6.5" cy="18.5" r="1.7"/></svg>`,
+  cloudinary: `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.2 10.6A5.6 5.6 0 0 0 7.4 9.2 4.3 4.3 0 0 0 7.5 17.8h10.2a3.8 3.8 0 0 0 .5-7.2zM12 11.2l2.8 2.8h-1.8v2.6h-2V14H9.2L12 11.2z"/></svg>`,
+  multer: `<svg class="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>`,
+  'node-cron': `<svg class="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>`,
+  'docker compose': `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="10" width="4" height="4" rx=".8"/><rect x="8.5" y="10" width="4" height="4" rx=".8"/><rect x="14" y="10" width="4" height="4" rx=".8"/><rect x="8.5" y="4.5" width="4" height="4" rx=".8"/><path d="M3 16.5h18c-.5 2.8-3 4.5-7 4.5H9c-3.5 0-5.5-1.8-6-4.5z"/></svg>`,
+  render: `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 0 0-9 9v7h5v-7a4 4 0 1 1 8 0v2h-4v5h9v-7a9 9 0 0 0-9-9z"/></svg>`,
+  vercel: `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4L21.5 20H2.5L12 4z"/></svg>`,
+  railway: `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5C6.8 2.5 2.5 6.8 2.5 12h14.8l-1.8 2.5H3.1A9.5 9.5 0 0 0 12 21.5c5.2 0 9.5-4.3 9.5-9.5S17.2 2.5 12 2.5zm0 3.2c2.8 0 5.1 1.7 6 4.2H6c.9-2.5 3.2-4.2 6-4.2z"/></svg>`,
+  'git & github': `<svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>`,
+};
+
+export const renderToolIcon = (toolName) => {
+  const raw = String(toolName ?? '').trim();
+  const key = raw.toLowerCase();
+  if (SKILL_LOGOS[key]) return SKILL_LOGOS[key];
+  if (LAB_TECH_ICONS[key]) {
+    return LAB_TECH_ICONS[key].replace('<svg ', '<svg class="logo" ');
+  }
+  if (TOOL_ICONS[key]) return TOOL_ICONS[key];
+  const abbr = raw
+    .split(/[\s/&.-]+/)
+    .filter(Boolean)
+    .map((part) => part[0])
+    .join('')
+    .slice(0, 3)
+    .toUpperCase() || '•';
+  return `<span class="logo mono" aria-hidden="true">${escapeHtml(abbr)}</span>`;
+};

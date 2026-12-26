@@ -1,7 +1,64 @@
 import { PROJECTS, getProjectBySlug } from '../data/projects.js';
-import { glyph, renderGlyphTitle, renderStamp, escapeHtml } from '../components/glyphs.js';
+import {
+  glyph,
+  renderHeroGlyph,
+  renderGlyphInline,
+  renderGlyphSwapHeading,
+  initGlyphSwapHeadings,
+  renderStamp,
+  escapeHtml,
+  escapeAttr,
+} from '../components/glyphs.js';
 import { renderCover, renderArchVisual } from '../components/visuals.js';
-import { openLightbox } from '../components/lightbox.js';
+import { openLightbox, closeLightbox } from '../components/lightbox.js';
+
+const renderCaseSwapTitle = (parts, fallbackTitle) => {
+  if (!Array.isArray(parts) || !parts.length) {
+    return renderGlyphSwapHeading(fallbackTitle, { tag: 'h1', className: 'cs-h' });
+  }
+
+  // Group contiguous non-space tokens (text + inline glyphs) into .gw word wrappers
+  const words = [];
+  let current = [];
+
+  for (const part of parts) {
+    if (part.type === 'glyph') {
+      current.push(renderGlyphInline(part.name, part.size === 'sm' ? 'glyph-inline--sm' : ''));
+      continue;
+    }
+
+    const segments = String(part.value || '').split(/(\s+)/);
+    for (const seg of segments) {
+      if (!seg) continue;
+      if (/^\s+$/.test(seg)) {
+        if (current.length) {
+          words.push({ type: 'word', html: current.join('') });
+          current = [];
+        }
+        words.push({ type: 'space', text: seg });
+      } else {
+        const chars = [...seg]
+          .map((ch) => `<span class="g">${escapeHtml(ch)}</span>`)
+          .join('');
+        current.push(chars);
+      }
+    }
+  }
+
+  if (current.length) {
+    words.push({ type: 'word', html: current.join('') });
+  }
+
+  const inner = words
+    .map((item) =>
+      item.type === 'space'
+        ? `<span>${escapeHtml(item.text)}</span>`
+        : `<span class="gw" aria-hidden="true">${item.html}</span>`
+    )
+    .join('');
+
+  return `<h1 class="cs-h gs-ul" data-gs="" aria-label="${escapeAttr(fallbackTitle)}">${inner}</h1>`;
+};
 
 export const renderCaseStudy = (slug) => {
   const project = getProjectBySlug(slug);
@@ -9,15 +66,17 @@ export const renderCaseStudy = (slug) => {
     return {
       title: 'Project Not Found — saidur.dev',
       html: `
-        <section class="page-hero">
+        <section class="wk-hero">
           <div class="container">
-            ${renderGlyphTitle([{ type: 'text', value: 'NOT FOUND' }], { tag: 'h1', sizeClass: 'disp-xl', instant: true })}
-            <p class="hero__lead" style="margin-top:24px">That case study does not exist.</p>
-            <a href="/work" data-route class="pill pill--signal">← Back to all work</a>
+            ${renderGlyphSwapHeading('Not found', { tag: 'h1', className: 'cs-h' })}
+            <p class="wk-lead">That case study does not exist.</p>
+            <div style="margin-top:28px">
+              <a href="/work" data-route class="pill pill--signal">← Back to all work</a>
+            </div>
           </div>
         </section>
       `,
-      mount: () => {},
+      mount: (root) => initGlyphSwapHeadings(root),
     };
   }
 
@@ -27,233 +86,261 @@ export const renderCaseStudy = (slug) => {
   const related = (project.related || []).map(getProjectBySlug).filter(Boolean);
 
   const html = `
-    <section style="padding-bottom:clamp(40px,5vw,72px)">
-      <div class="container">
-        <!-- Case Top Bar -->
-        <div class="case-topbar">
-          <a href="/work" data-route class="pill pill--outline pill--sm">${glyph('arrowLeft')} All work</a>
-          <span class="case-counter">CASE ${escapeHtml(project.index)} / ${String(PROJECTS.length).padStart(2, '0')}</span>
-          <div class="case-nav-pills">
-            <a href="/work/${escapeHtml(prev.slug)}" data-route class="pill pill--outline pill--sm">← ${escapeHtml(prev.title)}</a>
-            <a href="/work/${escapeHtml(next.slug)}" data-route class="pill pill--outline pill--sm">${escapeHtml(next.title)} →</a>
-          </div>
-        </div>
-
-        <!-- Case Meta Row -->
-        <div class="case-meta-row">
-          <div class="case-meta-row__label">
-            ${escapeHtml(project.title)}<span>${escapeHtml(project.subtitle)}</span>
-          </div>
-          <div class="case-pills">
-            <span class="status-pill">${project.live ? '<span class="status-dot"></span>' : ''}${escapeHtml(project.status)}</span>
-            <span class="pill pill--tag">${escapeHtml(project.year)}</span>
-            <span class="pill pill--tag">${escapeHtml(project.industry)}</span>
-          </div>
-        </div>
-
-        <!-- Giant Glyph-Substituted H1 -->
-        ${renderGlyphTitle(project.glyphTitle, { tag: 'h1', sizeClass: 'disp-xl', instant: true })}
-
-        <!-- Summary + Rotating Action Stamp -->
-        <div class="case-summary-split">
-          <p class="case-summary">${escapeHtml(project.summary)}</p>
-          ${renderStamp(
-            project.liveUrl ? 'VISIT LIVE DEMO ↗ OPEN APP ↗ ' : 'VIEW SOURCE CODE ↗ GITHUB ↗ ',
-            {
-              id: `case-stamp-${project.slug}`,
-              href: project.liveUrl || project.repoUrl,
-              icon: 'arrowNe',
-              label: project.liveUrl ? `Visit live demo for ${project.title}` : `View ${project.title} source code on GitHub`,
-            }
-          )}
-        </div>
-
-        <!-- Structured Info Metadata Grid -->
-        <div class="case-info-grid">
-          <div>
-            <div class="case-info__k">Context</div>
-            <div class="case-info__v">${escapeHtml(project.clientOrContext)}</div>
-          </div>
-          <div>
-            <div class="case-info__k">Role</div>
-            <div class="case-info__v">${escapeHtml(project.role)}</div>
-          </div>
-          <div>
-            <div class="case-info__k">When</div>
-            <div class="case-info__v">${escapeHtml(project.year)}</div>
-          </div>
-          <div>
-            <div class="case-info__k">Industry</div>
-            <div class="case-info__v">${escapeHtml(project.industry)}</div>
-          </div>
-          <div>
-            <div class="case-info__k">Links</div>
-            <div class="case-info__links">
-              ${project.liveUrl ? `<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer">Live App ↗</a>` : ''}
-              <a href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <article class="cs">
+      <header class="cs-head">
+        <div class="container">
+          <div class="cs-top case-topbar">
+            <a href="/work" data-route class="pill pill--outline pill--sm">${glyph('arrowLeft')} All work</a>
+            <span class="case-counter">CASE ${escapeHtml(project.index)} / ${String(PROJECTS.length).padStart(2, '0')}</span>
+            <div class="case-nav-pills">
+              <a href="/work/${escapeAttr(prev.slug)}" data-route class="pill pill--outline pill--sm">← ${escapeHtml(prev.title)}</a>
+              <a href="/work/${escapeAttr(next.slug)}" data-route class="pill pill--outline pill--sm">${escapeHtml(next.title)} →</a>
             </div>
           </div>
+
+          <div class="intro cs-intro">
+            <div>
+              <b>${escapeHtml(project.title)}</b>
+              <span class="muted">${escapeHtml(project.subtitle)}</span>
+            </div>
+            <div class="cs-intro-meta">
+              <span class="status-pill">${project.live ? '<span class="status-dot"></span>' : ''}${escapeHtml(project.status)}</span>
+              <span class="pill pill--tag">${escapeHtml(project.year)}</span>
+              <span class="pill pill--tag">${escapeHtml(project.industry)}</span>
+            </div>
+          </div>
+
+          ${renderCaseSwapTitle(project.glyphTitle, project.title)}
+
+          <div class="cs-lede">
+            <p class="cs-story">${escapeHtml(project.summary)}</p>
+            ${renderStamp(
+              project.liveUrl ? 'VISIT LIVE DEMO ✳ OPEN APP ✳ ' : 'VIEW SOURCE CODE ✳ GITHUB ✳ ',
+              {
+                id: `case-stamp-${project.slug}`,
+                href: project.liveUrl || project.repoUrl,
+                icon: 'arrowNe',
+                label: project.liveUrl
+                  ? `Visit live demo for ${project.title}`
+                  : `View ${project.title} source code on GitHub`,
+                variant: 'ring',
+                fullRing: true,
+              }
+            )}
+          </div>
+
+          <dl class="cs-facts" aria-label="Project info">
+            <div>
+              <dt>Context</dt>
+              <dd>${escapeHtml(project.clientOrContext)}</dd>
+            </div>
+            <div>
+              <dt>Role</dt>
+              <dd>${escapeHtml(project.role)}</dd>
+            </div>
+            <div>
+              <dt>When</dt>
+              <dd>${escapeHtml(project.year)}</dd>
+            </div>
+            <div>
+              <dt>Industry</dt>
+              <dd>${escapeHtml(project.industry)}</dd>
+            </div>
+            <div>
+              <dt>Links</dt>
+              <dd class="cs-facts-links">
+                ${project.liveUrl ? `<a href="${escapeAttr(project.liveUrl)}" target="_blank" rel="noopener noreferrer">Live App ↗</a>` : ''}
+                <a href="${escapeAttr(project.repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </dd>
+            </div>
+          </dl>
         </div>
+      </header>
 
-        <!-- Hero Visual Showcase -->
-        <figure class="case-hero-figure">
-          ${renderCover(project.cover, project.title)}
-        </figure>
-      </div>
-    </section>
+      <figure class="cs-hero">
+        ${renderCover(project.cover, project.title)}
+      </figure>
 
-    <!-- 01 / Problem -->
-    <section class="sec sec--tight x">
-      <div class="container reveal">
-        <div class="case-section-num">01 / Problem</div>
-        <p class="case-problem">
-          <span class="glyph-inline glyph-inline--text" style="color:var(--signal)">${glyph('starburst')}</span>
-          ${escapeHtml(project.problem)}
-        </p>
-      </div>
-    </section>
+      <section class="cs-problem x">
+        <div class="container reveal">
+          <div class="cs-problem-k"><span>01</span> / Problem</div>
+          <p class="cs-problem-t">
+            <span class="cs-problem-g" aria-hidden="true">${renderHeroGlyph('burst', { spin: true })}</span>${escapeHtml(project.problem)}
+          </p>
+        </div>
+      </section>
 
-    <!-- 02 / Solution (Sticky Intro + 6 Alternating Dark/Lime Cards) -->
-    <section class="sec x">
-      <div class="container">
-        <div class="case-solution-grid">
-          <div class="case-solution-sticky reveal">
-            <div class="case-section-num">02 / Solution</div>
-            ${renderGlyphTitle([{ type: 'text', value: 'HOW I SOLVED IT' }], { tag: 'h2', sizeClass: 'disp-md' })}
+      <section class="cs-sec cs-solve x">
+        <div class="container">
+          <div class="cs-solve-l reveal">
+            <div class="cs-sec-k"><span>02</span> / Solution</div>
+            ${renderGlyphSwapHeading('How I solved it', { tag: 'h2', className: 'cs-sec-h' })}
             <p>${escapeHtml(project.solutionIntro)}</p>
           </div>
-          <div class="solution-cards reveal">
+          <ol class="cs-feats reveal">
             ${project.solutions
               .map(
                 (card) => `
-                <article class="solution-card ${card.accent ? 'solution-card--lime' : ''}">
-                  <div class="solution-card__head">
-                    <span class="solution-card__num">${escapeHtml(card.num)}</span>
-                    <span class="solution-card__glyph">${glyph(card.glyph)}</span>
+                <li class="cs-feat">
+                  <div class="cs-feat-head">
+                    <span class="cs-feat-n">${escapeHtml(card.num)}</span>
+                    <span class="cs-feat-g" aria-hidden="true">${glyph(card.glyph)}</span>
                   </div>
                   <div>
-                    <h3 class="solution-card__title">${escapeHtml(card.title)}</h3>
-                    <p class="solution-card__body">${escapeHtml(card.body)}</p>
+                    <h3 class="cs-feat-t">${escapeHtml(card.title)}</h3>
+                    <p class="cs-feat-d">${escapeHtml(card.body)}</p>
                   </div>
-                </article>
+                </li>
               `
               )
               .join('')}
-          </div>
+          </ol>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 03 / Tech & Tools -->
-    <section class="sec sec--tight x">
-      <div class="container reveal">
-        <div class="case-section-num">03 / Tech &amp; tools</div>
-        <h2 class="disp disp-md">Built with</h2>
-        <div class="tech-badges-row">
-          ${project.tech.map((t) => `<span class="tech-badge"><span class="tech-badge__dot"></span>${escapeHtml(t)}</span>`).join('')}
-        </div>
-      </div>
-    </section>
-
-    <!-- 04 / Interactive Screenshot Carousel + Lightbox -->
-    <section class="sec x">
-      <div class="container">
-        <div class="carousel-head reveal">
-          <div>
-            <div class="case-section-num">04 / Architecture &amp; Screens</div>
-            <h2 class="disp disp-md">The work</h2>
-          </div>
-          <div class="carousel-controls">
-            <button id="carousel-prev" class="circle-btn" type="button" aria-label="Previous slide">${glyph('arrowLeft')}</button>
-            <button id="carousel-next" class="circle-btn" type="button" aria-label="Next slide">${glyph('arrowRight')}</button>
-          </div>
-        </div>
-
-        <div class="carousel-viewport">
-          <div class="carousel-track" id="carousel-track">
-            ${project.slides
+      <section class="cs-sec x">
+        <div class="container reveal">
+          <div class="cs-sec-k"><span>03</span> / Tech &amp; tools</div>
+          ${renderGlyphSwapHeading('Built with', { tag: 'h2', className: 'cs-sec-h' })}
+          <div class="tech-badges-row">
+            ${project.tech
               .map(
-                (slide, i) => `
-                <button type="button" class="carousel-slide" data-slide-idx="${i}" aria-label="Open slide in full screen: ${escapeHtml(slide.label)}">
-                  ${
-                    slide.type === 'image'
-                      ? `<img src="${escapeHtml(slide.src)}" alt="${escapeHtml(slide.alt || slide.label)}" />`
-                      : renderArchVisual(slide.variant)
-                  }
-                  <span class="carousel-slide__label">${escapeHtml(slide.label)} · Click to expand</span>
-                </button>
-              `
+                (t) =>
+                  `<span class="tech-badge"><span class="tech-badge__dot"></span>${escapeHtml(t)}</span>`
               )
               .join('')}
           </div>
         </div>
+      </section>
 
-        <!-- Related Work -->
-        <div style="margin-top:clamp(56px,7vw,92px)" class="reveal">
-          <div class="case-section-num">Related work</div>
-          <div class="related-grid">
+      <section class="cs-sec x">
+        <div class="container">
+          <div class="shots">
+            <div class="shots-head reveal">
+              <div>
+                <div class="cs-sec-k"><span>04</span> / Architecture &amp; Screens</div>
+                ${renderGlyphSwapHeading('The work', { tag: 'h2', className: 'cs-sec-h' })}
+              </div>
+              <div class="shots-nav">
+                <button id="carousel-prev" class="circle-btn" type="button" aria-label="Previous slide">${glyph('arrowLeft')}</button>
+                <button id="carousel-next" class="circle-btn" type="button" aria-label="Next slide">${glyph('arrowRight')}</button>
+              </div>
+            </div>
+
+            <div class="shots-vp">
+              <div class="shots-track" id="carousel-track">
+                ${project.slides
+                  .map(
+                    (slide, i) => `
+                    <button
+                      type="button"
+                      class="shots-slide"
+                      data-slide-idx="${i}"
+                      aria-label="Open slide in full screen: ${escapeAttr(slide.label)}"
+                    >
+                      ${
+                        slide.type === 'image'
+                          ? `<img src="${escapeAttr(slide.src)}" alt="${escapeAttr(slide.alt || slide.label)}" decoding="async" />`
+                          : renderArchVisual(slide.variant)
+                      }
+                      <span class="shots-lbl">${escapeHtml(slide.label)} · Click to expand</span>
+                    </button>
+                  `
+                  )
+                  .join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-related x">
+        <div class="container reveal">
+          <h2 class="cs-related-h">Related work</h2>
+          <ul class="cs-rel">
             ${related
               .map(
                 (r) => `
-                <a href="/work/${escapeHtml(r.slug)}" data-route class="work-card">
-                  <div class="work-card__media">${renderCover(r.cover, r.title)}</div>
-                  <div class="work-card__caption">
-                    <div>
-                      <div class="work-card__title">${escapeHtml(r.title)}</div>
-                      <div class="work-card__sub">${escapeHtml(r.subtitle)}</div>
+                <li>
+                  <a href="/work/${escapeAttr(r.slug)}" data-route class="cs-rel-card">
+                    <div class="cs-rel-img">${renderCover(r.cover, r.title)}</div>
+                    <div class="cs-rel-meta">
+                      <div>
+                        <div class="cs-rel-t">${escapeHtml(r.title)}</div>
+                        <div class="cs-rel-d">${escapeHtml(r.subtitle)}</div>
+                      </div>
+                      <span class="cs-rel-y">${escapeHtml(r.year)}</span>
                     </div>
-                    <span style="color:var(--signal);width:18px;height:18px;display:inline-flex">${glyph('arrowNe')}</span>
-                  </div>
-                </a>
+                  </a>
+                </li>
               `
               )
               .join('')}
-          </div>
+          </ul>
         </div>
+      </section>
 
-        <!-- Next Project Full-Width Lime Banner -->
-        <a href="/work/${escapeHtml(next.slug)}" data-route class="next-banner">
-          <div>
-            <div class="next-banner__k">Next project · Case ${escapeHtml(next.index)}</div>
-            <div class="next-banner__title">${escapeHtml(next.title)}</div>
-          </div>
-          <span class="next-banner__arrow">${glyph('arrowRight')}</span>
-        </a>
-      </div>
-    </section>
+      <a class="cs-next x" href="/work/${escapeAttr(next.slug)}" data-route>
+        <span class="container">
+          <span class="cs-next-k">Next project · Case ${escapeHtml(next.index)}</span>
+          <span class="cs-next-t">${escapeHtml(next.title)}<span class="arr" aria-hidden="true">↗</span></span>
+          <span class="cs-next-d">${escapeHtml(next.subtitle)} — ${escapeHtml(next.summary)}</span>
+          <span class="cs-next-img">${renderCover(next.cover, next.title)}</span>
+        </span>
+      </a>
+    </article>
   `;
 
   const mount = (root) => {
     const track = root.querySelector('#carousel-track');
-    const slides = Array.from(root.querySelectorAll('.carousel-slide'));
+    const prevBtn = root.querySelector('#carousel-prev');
+    const nextBtn = root.querySelector('#carousel-next');
+    const slides = Array.from(root.querySelectorAll('.shots-slide'));
+    const cleanupGlyphs = initGlyphSwapHeadings(root);
     let active = 0;
 
     const updateCarousel = () => {
       if (!track || !slides.length) return;
-      const slideWidth = slides[0].getBoundingClientRect().width + 20;
-      const maxOffset = Math.max(0, (slides.length - 1) * slideWidth);
-      const target = Math.min(maxOffset, active * slideWidth);
+      const vp = track.parentElement;
+      const stepWidth =
+        slides.length > 1
+          ? slides[1].offsetLeft - slides[0].offsetLeft
+          : slides[0].getBoundingClientRect().width + 20;
+      const maxOffset = Math.max(0, track.scrollWidth - (vp ? vp.clientWidth : 0));
+      const target = Math.min(maxOffset, active * stepWidth);
       track.style.transform = `translate3d(${-target}px, 0, 0)`;
     };
 
-    root.querySelector('#carousel-prev')?.addEventListener('click', () => {
+    const onPrev = () => {
+      if (!slides.length) return;
       active = (active - 1 + slides.length) % slides.length;
       updateCarousel();
-    });
+    };
 
-    root.querySelector('#carousel-next')?.addEventListener('click', () => {
+    const onNext = () => {
+      if (!slides.length) return;
       active = (active + 1) % slides.length;
       updateCarousel();
-    });
+    };
 
-    slides.forEach((el) => {
-      el.addEventListener('click', () => {
-        openLightbox(project.slides, Number(el.dataset.slideIdx || 0));
-      });
-    });
+    const onSlideClick = (e) => {
+      const slideBtn = e.currentTarget;
+      openLightbox(project.slides, Number(slideBtn.dataset.slideIdx || 0), slideBtn);
+    };
 
-    window.addEventListener('resize', updateCarousel);
-    return () => window.removeEventListener('resize', updateCarousel);
+    prevBtn?.addEventListener('click', onPrev);
+    nextBtn?.addEventListener('click', onNext);
+    slides.forEach((el) => el.addEventListener('click', onSlideClick));
+    window.addEventListener('resize', updateCarousel, { passive: true });
+
+    return () => {
+      prevBtn?.removeEventListener('click', onPrev);
+      nextBtn?.removeEventListener('click', onNext);
+      slides.forEach((el) => el.removeEventListener('click', onSlideClick));
+      window.removeEventListener('resize', updateCarousel);
+      cleanupGlyphs();
+      closeLightbox({ restoreFocus: false });
+    };
   };
 
   return {
