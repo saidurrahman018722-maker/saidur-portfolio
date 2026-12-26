@@ -1322,7 +1322,20 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
-  margin-bottom: 40px;
+  margin-bottom: clamp(28px, 4vw, 56px);
+}
+
+#work-h {
+  font-size: clamp(2.65rem, 8vw, 8.5rem);
+  line-height: 0.9;
+}
+
+#cards-2 {
+  margin-bottom: clamp(12px, 1.4vw, 20px);
+}
+
+#cards-3 {
+  margin-bottom: clamp(32px, 4.5vw, 56px);
 }
 
 .works-marquees {

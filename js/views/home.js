@@ -12,8 +12,6 @@ import {
   renderHeroGlyph,
   renderEmoGlyph,
   renderGlyphSwapHeading,
-  renderGlyphInline,
-  renderGlyphTitle,
   renderSkillLogo,
   renderStamp,
   renderVoxelProp,
@@ -23,6 +21,22 @@ import {
 } from '../components/glyphs.js';
 import { renderCover, renderLabPreview } from '../components/visuals.js';
 
+const MARQUEE_ROW_ONE_SLUGS = [
+  'chatwave',
+  'arknights-cv',
+  'night-watch',
+  'doraemon-shinchan-cv',
+  'apple-3d-showcase',
+];
+
+const MARQUEE_ROW_TWO_SLUGS = [
+  'shopnest',
+  'kafka-commerce',
+  'banking-ledger',
+  'movie-watchlist-api',
+  'agency-studio',
+];
+
 const scrambleYear = (el, targetYear) => {
   const digits = '0123456789';
   let frame = 0;
@@ -31,6 +45,7 @@ const scrambleYear = (el, targetYear) => {
     frame += 1;
     if (frame > 8) {
       clearInterval(el._scrambleTimer);
+      el._scrambleTimer = 0;
       el.textContent = targetYear;
       return;
     }
@@ -41,40 +56,419 @@ const scrambleYear = (el, targetYear) => {
   }, 32);
 };
 
-const renderProjectRows = (list) =>
-  list
-    .map(
-      (p) => `
-      <a href="/work/${escapeHtml(p.slug)}" data-route class="project-row" data-year="${escapeHtml(p.year)}">
-        <span class="project-row__title-wrap">
-          <span class="project-row__title">${escapeHtml(p.title)}</span>
-          ${p.live ? '<span class="project-row__live-dot" title="Live in production"></span>' : ''}
+const renderSplitTitle = (title) => {
+  let charIdx = 0;
+  return String(title)
+    .trim()
+    .split(/\s+/)
+    .map((word) => {
+      const chars = [...word]
+        .map((ch) => `<span class="ch" style="--i:${charIdx++}">${escapeHtml(ch)}</span>`)
+        .join('');
+      return `<span class="cw">${chars}</span>`;
+    })
+    .join(' ');
+};
+
+const renderMarqueeMedia = (cover, title) => {
+  const html = renderCover(cover, title);
+  return cover.type === 'image' ? html.replace('<img ', '<img draggable="false" ') : html;
+};
+
+const renderMarqueeCard = (p, isDuplicate = false) => {
+  const slug = escapeHtml(p.slug);
+  const dupAttrs = isDuplicate
+    ? ' aria-hidden="true" tabindex="-1"'
+    : ` aria-label="${escapeHtml(p.title)} — ${escapeHtml(p.subtitle)}"`;
+
+  return `
+    <a class="card" href="/work/${slug}" data-route draggable="false"${dupAttrs}>
+      <div class="media">
+        ${renderMarqueeMedia(p.cover, p.title)}
+        ${p.live ? '<span class="tag-live" aria-hidden="true"><i aria-hidden="true"></i>Live</span>' : ''}
+        <div class="ov" aria-hidden="true">
+          <div class="ov-h">
+            <span class="ov-t">${renderSplitTitle(p.title)}</span>
+            <span class="ov-y">${escapeHtml(p.year)}</span>
+          </div>
+          <p class="ov-d">${escapeHtml(p.summary)}</p>
+          <span class="pill pill-line ov-c">${escapeHtml(p.subtitle)}</span>
+        </div>
+        <span class="go" aria-hidden="true">
+          <svg class="arr" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
         </span>
-        <span class="project-row__sub">${escapeHtml(p.subtitle)}</span>
-        <span class="project-row__year">${escapeHtml(p.year)}</span>
-        <span class="project-row__arrow" aria-hidden="true">${glyph('arrowNe')}</span>
-      </a>
-    `
-    )
+      </div>
+    </a>
+  `;
+};
+
+const renderListRows = (list) =>
+  list
+    .map((p) => {
+      const slug = escapeHtml(p.slug);
+      const stackText = (p.tech || []).slice(0, 4).join(' · ');
+      return `
+        <div class="item${p.live ? ' live' : ''}" data-slug="${slug}">
+          <button
+            type="button"
+            class="row-toggle"
+            data-slug="${slug}"
+            data-year="${escapeHtml(p.year)}"
+            aria-expanded="false"
+            aria-controls="detail-${slug}"
+          >
+            <span class="t">${escapeHtml(p.title)}</span>
+            <span class="d">${escapeHtml(p.subtitle)}</span>
+            <span class="y">${escapeHtml(p.year)}</span>
+            <svg class="arr" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M7 17L17 7M17 7H8M17 7v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <div class="detail" id="detail-${slug}" hidden>
+            <div class="detail-inner">
+              <p class="detail-summary">${escapeHtml(p.summary)}</p>
+              <dl class="detail-meta">
+                <div>
+                  <dt>Role</dt>
+                  <dd>${escapeHtml(p.role)}</dd>
+                </div>
+                <div>
+                  <dt>Industry</dt>
+                  <dd>${escapeHtml(p.industry)}</dd>
+                </div>
+                <div>
+                  <dt>Stack</dt>
+                  <dd>${escapeHtml(stackText)}</dd>
+                </div>
+              </dl>
+              <div class="detail-actions">
+                <a href="/work/${slug}" data-route class="pill pill-solid pill--sm">Read case study ↗</a>
+                ${
+                  p.liveUrl
+                    ? `<a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer" class="pill pill-line pill--sm">Live Demo ↗</a>`
+                    : ''
+                }
+                ${
+                  p.repoUrl
+                    ? `<a href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer" class="pill pill-line pill--sm">GitHub ↗</a>`
+                    : ''
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    })
     .join('');
 
-const renderMarqueeCard = (p) => `
-  <a href="/work/${escapeHtml(p.slug)}" data-route class="marquee-card" aria-label="View case study: ${escapeHtml(p.title)}">
-    ${renderCover(p.cover, p.title)}
-    <div class="marquee-card__overlay">
-      <span class="marquee-card__name">${escapeHtml(p.title)}</span>
-      <span class="marquee-card__tag">${p.live ? '● Live' : escapeHtml(p.year)} ↗</span>
-    </div>
-  </a>
-`;
+const initDraggableMarquee = (mq, { reverse = false, speed = 0.7 } = {}, cleanups = []) => {
+  const track = mq?.querySelector('.mq-track');
+  if (!mq || !track) return;
+
+  const DRAG_THRESHOLD = 6;
+  const mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const cards = Array.from(track.querySelectorAll('.card'));
+  const half = Math.floor(cards.length / 2);
+
+  let disposed = false;
+  let loopWidth = 0;
+  let x = 0;
+  let vx = 0;
+  let hovered = false;
+  let focused = false;
+  let tracking = false;
+  let didDrag = false;
+  let suppressClick = false;
+  let suppressTimer = 0;
+  let activePointerId = null;
+  let lastPointerCard = null;
+  let lastActiveInMq = null;
+  let startX = 0;
+  let startY = 0;
+  let lastX = 0;
+  let lastMoveTime = 0;
+  let rafId = 0;
+  let lastFrameTime = performance.now();
+
+  const normalizeX = (val) => {
+    if (loopWidth <= 0) return 0;
+    let n = ((val % loopWidth) + loopWidth) % loopWidth;
+    if (n > 0) n -= loopWidth;
+    return n === 0 ? 0 : n;
+  };
+
+  const applyTransform = () => {
+    track.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+  };
+
+  const measureLoop = () => {
+    if (disposed) return;
+    if (half > 0 && cards[half] && cards[0]) {
+      const diff = cards[half].offsetLeft - cards[0].offsetLeft;
+      if (diff > 0) {
+        loopWidth = diff;
+        x = normalizeX(x);
+        applyTransform();
+        return;
+      }
+    }
+    const sw = track.scrollWidth;
+    if (sw > 0) {
+      loopWidth = sw / 2;
+      x = normalizeX(x);
+      applyTransform();
+    }
+  };
+
+  const detachWindowDragListeners = () => {
+    window.removeEventListener('pointermove', onWindowPointerMove);
+    window.removeEventListener('pointerup', onWindowPointerEnd);
+    window.removeEventListener('pointercancel', onWindowPointerEnd);
+  };
+
+  const onWindowPointerMove = (e) => {
+    if (!tracking || e.pointerId !== activePointerId) return;
+
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+
+    if (!didDrag) {
+      if (Math.abs(dy) > DRAG_THRESHOLD && Math.abs(dy) > Math.abs(dx)) {
+        tracking = false;
+        activePointerId = null;
+        detachWindowDragListeners();
+        return;
+      }
+      if (Math.abs(dx) > DRAG_THRESHOLD && Math.abs(dx) >= Math.abs(dy)) {
+        didDrag = true;
+        mq.classList.add('is-drag');
+        try {
+          mq.setPointerCapture?.(e.pointerId);
+        } catch {
+          // Ignore pointer capture errors on synthetic/unsupported targets
+        }
+        lastX = e.clientX;
+        lastMoveTime = performance.now();
+      } else {
+        return;
+      }
+    }
+
+    const now = performance.now();
+    const dt = Math.max(1, now - lastMoveTime);
+    const stepX = e.clientX - lastX;
+    const instVx = (stepX / dt) * 16.667;
+    vx = vx * 0.55 + instVx * 0.45;
+    lastX = e.clientX;
+    lastMoveTime = now;
+
+    x = normalizeX(x + stepX);
+    applyTransform();
+  };
+
+  const onWindowPointerEnd = (e) => {
+    if (!tracking || e.pointerId !== activePointerId) return;
+
+    tracking = false;
+    activePointerId = null;
+    detachWindowDragListeners();
+
+    if (didDrag) {
+      try {
+        if (mq.hasPointerCapture?.(e.pointerId)) {
+          mq.releasePointerCapture(e.pointerId);
+        }
+      } catch {
+        // Ignore pointer capture release errors
+      }
+      mq.classList.remove('is-drag');
+      didDrag = false;
+
+      vx = mqReduce.matches ? 0 : Math.max(-36, Math.min(36, vx));
+
+      suppressClick = true;
+      clearTimeout(suppressTimer);
+      suppressTimer = setTimeout(() => {
+        suppressClick = false;
+        suppressTimer = 0;
+      }, 0);
+    }
+  };
+
+  const onPointerDown = (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+    if (tracking) {
+      detachWindowDragListeners();
+    }
+
+    tracking = true;
+    didDrag = false;
+    activePointerId = e.pointerId;
+    lastPointerCard = e.target.closest('.card');
+    startX = e.clientX;
+    startY = e.clientY;
+    lastX = e.clientX;
+    lastMoveTime = performance.now();
+    vx = 0;
+
+    window.addEventListener('pointermove', onWindowPointerMove);
+    window.addEventListener('pointerup', onWindowPointerEnd);
+    window.addEventListener('pointercancel', onWindowPointerEnd);
+  };
+
+  const onClickCapture = (e) => {
+    if (!suppressClick) return;
+    e.preventDefault();
+    e.stopPropagation();
+    suppressClick = false;
+    clearTimeout(suppressTimer);
+    suppressTimer = 0;
+  };
+
+  const onDragStart = (e) => {
+    e.preventDefault();
+  };
+
+  const onPointerEnter = (e) => {
+    if (e.pointerType === 'touch') return;
+    hovered = true;
+  };
+
+  const onPointerLeave = () => {
+    hovered = false;
+  };
+
+  const frameFocusedCard = (card) => {
+    if (disposed || !card || loopWidth <= 0) return;
+    mq.scrollLeft = 0;
+    const mqRect = mq.getBoundingClientRect();
+    const cardRect = card.getBoundingClientRect();
+    const pad = Math.min(24, Math.max(0, (mqRect.width - cardRect.width) / 2));
+    if (cardRect.left < mqRect.left) {
+      const targetX = Math.min(0, x + (mqRect.left + pad - cardRect.left));
+      x = normalizeX(targetX);
+      applyTransform();
+    } else if (cardRect.right > mqRect.right) {
+      x = normalizeX(x + (mqRect.right - pad - cardRect.right));
+      applyTransform();
+    }
+  };
+
+  let focusRaf = 0;
+  const onFocusIn = (e) => {
+    focused = true;
+    mq.scrollLeft = 0;
+    const fromPointer = tracking;
+    const card = e.target.closest('.card');
+    lastActiveInMq = card;
+    cancelAnimationFrame(focusRaf);
+    focusRaf = requestAnimationFrame(() => {
+      if (disposed) return;
+      mq.scrollLeft = 0;
+      if (tracking || fromPointer) return;
+      frameFocusedCard(card);
+    });
+  };
+
+  const onFocusOut = (e) => {
+    if (!e.relatedTarget || !mq.contains(e.relatedTarget)) {
+      focused = false;
+      lastActiveInMq = null;
+      lastPointerCard = null;
+    }
+  };
+
+  const tick = (now) => {
+    if (disposed) return;
+    const dtScale = Math.min(2.5, Math.max(0.25, (now - lastFrameTime) / 16.667));
+    lastFrameTime = now;
+
+    if (loopWidth <= 0) {
+      measureLoop();
+    }
+
+    // Fallback for programmatic .focus() when document.hasFocus() is false (no focusin event)
+    const activeEl = document.activeElement;
+    const activeCardInMq = activeEl && mq.contains(activeEl) ? activeEl.closest('.card') : null;
+    if (activeCardInMq) {
+      if (activeCardInMq !== lastActiveInMq) {
+        lastActiveInMq = activeCardInMq;
+        if (!tracking && activeCardInMq !== lastPointerCard) {
+          focused = true;
+          frameFocusedCard(activeCardInMq);
+        }
+      }
+    } else if (lastActiveInMq !== null) {
+      lastActiveInMq = null;
+      lastPointerCard = null;
+      focused = false;
+    }
+
+    if (loopWidth > 0 && !didDrag) {
+      if (mqReduce.matches) {
+        vx = 0;
+      } else if (Math.abs(vx) > 0.15) {
+        x = normalizeX(x + vx * dtScale);
+        vx *= Math.pow(0.92, dtScale);
+        if (Math.abs(vx) <= 0.15) vx = 0;
+        applyTransform();
+      } else if (!hovered && !focused && !tracking && !document.hidden) {
+        const dir = reverse ? speed : -speed;
+        x = normalizeX(x + dir * dtScale);
+        applyTransform();
+      }
+    }
+
+    rafId = requestAnimationFrame(tick);
+  };
+
+  measureLoop();
+  document.fonts?.ready?.then(() => {
+    if (!disposed) measureLoop();
+  });
+
+  let ro = null;
+  if ('ResizeObserver' in window) {
+    ro = new ResizeObserver(() => measureLoop());
+    ro.observe(track);
+  }
+
+  mq.addEventListener('pointerdown', onPointerDown);
+  mq.addEventListener('click', onClickCapture, { capture: true });
+  mq.addEventListener('dragstart', onDragStart);
+  mq.addEventListener('pointerenter', onPointerEnter);
+  mq.addEventListener('pointerleave', onPointerLeave);
+  mq.addEventListener('focusin', onFocusIn);
+  mq.addEventListener('focusout', onFocusOut);
+  window.addEventListener('resize', measureLoop, { passive: true });
+
+  rafId = requestAnimationFrame(tick);
+
+  cleanups.push(() => {
+    disposed = true;
+    cancelAnimationFrame(rafId);
+    cancelAnimationFrame(focusRaf);
+    clearTimeout(suppressTimer);
+    detachWindowDragListeners();
+    ro?.disconnect();
+    mq.classList.remove('is-drag');
+    mq.removeEventListener('pointerdown', onPointerDown);
+    mq.removeEventListener('click', onClickCapture, { capture: true });
+    mq.removeEventListener('dragstart', onDragStart);
+    mq.removeEventListener('pointerenter', onPointerEnter);
+    mq.removeEventListener('pointerleave', onPointerLeave);
+    mq.removeEventListener('focusin', onFocusIn);
+    mq.removeEventListener('focusout', onFocusOut);
+    window.removeEventListener('resize', measureLoop);
+  });
+};
 
 export const renderHome = () => {
-  const rowOne = [...PROJECTS.slice(0, 5), ...PROJECTS.slice(0, 5)];
-  const rowTwo = [...PROJECTS.slice(5, 10), ...PROJECTS.slice(5, 10)];
-  const firstCap = CAPABILITIES[0];
-  const repeatedDomains = [...PROFILE.domains, ...PROFILE.domains];
-  const repeatedSkills = [...PROFILE.skillsStrip, ...PROFILE.skillsStrip];
-
+  const rowOneProjects = MARQUEE_ROW_ONE_SLUGS.map(getProjectBySlug).filter(Boolean);
+  const rowTwoProjects = MARQUEE_ROW_TWO_SLUGS.map(getProjectBySlug).filter(Boolean);
   const skillsTrackMarkup = PROFILE.skillsStrip
     .map((skill) => `<li>${renderSkillLogo(skill)}<span>${escapeHtml(skill)}</span></li>`)
     .join('');
@@ -318,34 +712,30 @@ export const renderHome = () => {
       </div>
     </section>
 
-    <!-- 9. Works Showcase (Dual-Row Marquee + Filters + Index List) -->
-    <section id="work" class="sec x">
+    <!-- 9. Works Showcase (Dual-Row Draggable Marquee + Filters + Accordion Index List) -->
+    <section id="work" class="sec x" aria-labelledby="work-h">
       <div class="container">
-        <div class="works-head reveal">
-          ${renderGlyphTitle(
-            [
-              { type: 'text', value: 'MY W' },
-              { type: 'glyph', name: 'spark' },
-              { type: 'text', value: 'RKS' },
-            ],
-            { tag: 'h2', sizeClass: 'disp-lg' }
-          )}
-          <span class="eyebrow">${PROJECTS.length} documented builds · click any row for full case study</span>
+        <div class="works-head">
+          <div class="reveal reveal--mask">
+            ${renderGlyphSwapHeading('My works', { tag: 'h2', id: 'work-h', className: 'disp', underline: true })}
+          </div>
+          <span class="eyebrow reveal">${PROJECTS.length} documented builds · click any row for details</span>
         </div>
       </div>
 
-      <div class="works-marquees">
-        <div class="marquee" aria-label="Projects row one" style="--speed:44s">
-          <div class="marquee__track">
-            ${rowOne.map(renderMarqueeCard).join('')}
-          </div>
+      <section class="mq" id="cards-2" aria-label="Projects, row one" aria-roledescription="carousel">
+        <div class="mq-track">
+          ${rowOneProjects.map((p) => renderMarqueeCard(p, false)).join('')}
+          ${rowOneProjects.map((p) => renderMarqueeCard(p, true)).join('')}
         </div>
-        <div class="marquee" aria-label="Projects row two" style="--speed:48s">
-          <div class="marquee__track marquee__track--reverse">
-            ${rowTwo.map(renderMarqueeCard).join('')}
-          </div>
+      </section>
+
+      <section class="mq mq-rev" id="cards-3" aria-label="Projects, row two" aria-roledescription="carousel">
+        <div class="mq-track">
+          ${rowTwoProjects.map((p) => renderMarqueeCard(p, false)).join('')}
+          ${rowTwoProjects.map((p) => renderMarqueeCard(p, true)).join('')}
         </div>
-      </div>
+      </section>
 
       <div class="container">
         <div class="works-filter-bar">
@@ -366,8 +756,8 @@ export const renderHome = () => {
           </div>
         </div>
 
-        <div id="home-project-list" class="project-list">
-          ${renderProjectRows(PROJECTS)}
+        <div class="list" id="list" tabindex="-1">
+          ${renderListRows(PROJECTS)}
         </div>
 
         <div class="works-bottom">
@@ -425,6 +815,7 @@ export const renderHome = () => {
 
   const mount = (root) => {
     const cleanups = [];
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // 0. Hero rotating word (.rot) with width lock to eliminate horizontal jitter
     const rotEl = root.querySelector('.rot');
@@ -1269,24 +1660,197 @@ export const renderHome = () => {
       });
     }
 
-    // 4. Works category filter + year scramble micro-interaction
-    const filterGroup = root.querySelector('#home-filter-group');
-    const projectList = root.querySelector('#home-project-list');
+    // 4. Dual Draggable Works Marquees, #list Accordion, Filter Bar, Year Scramble & #peek Portal
+    initDraggableMarquee(root.querySelector('#cards-2'), { reverse: false, speed: 0.72 }, cleanups);
+    initDraggableMarquee(root.querySelector('#cards-3'), { reverse: true, speed: 0.62 }, cleanups);
 
-    const bindRowScramble = () => {
-      projectList?.querySelectorAll('.project-row').forEach((row) => {
-        row.addEventListener('mouseenter', () => {
-          const yearEl = row.querySelector('.project-row__year');
-          if (yearEl) scrambleYear(yearEl, row.dataset.year || '2026');
-        });
+    const filterGroup = root.querySelector('#home-filter-group');
+    const listEl = root.querySelector('#list');
+
+    // Mount #peek portal onto document.body (outside #work stacking context)
+    document.getElementById('peek')?.remove();
+    const peekEl = document.createElement('div');
+    peekEl.className = 'peek';
+    peekEl.id = 'peek';
+    peekEl.setAttribute('aria-hidden', 'true');
+    peekEl.innerHTML = '<div class="peek-media" id="peek-media"></div><span class="peek-tag" id="peek-tag"></span>';
+    document.body.appendChild(peekEl);
+
+    const peekMedia = peekEl.querySelector('#peek-media');
+    const peekTag = peekEl.querySelector('#peek-tag');
+    const mqCoarseOrNoHover = window.matchMedia('(hover: none), (pointer: coarse)');
+
+    let peekVisible = false;
+    let peekRaf = 0;
+    let activePeekSlug = '';
+    let targetPeekX = 0;
+    let targetPeekY = 0;
+    let curPeekX = 0;
+    let curPeekY = 0;
+
+    const clampPeekPos = (px, py) => ({
+      x: Math.max(12, Math.min(window.innerWidth - 312, px + 28)),
+      y: Math.max(12, Math.min(window.innerHeight - 237, py - 110)),
+    });
+
+    const tickPeek = () => {
+      if (!peekVisible || !peekEl.isConnected) {
+        peekRaf = 0;
+        return;
+      }
+      curPeekX += (targetPeekX - curPeekX) * 0.18;
+      curPeekY += (targetPeekY - curPeekY) * 0.18;
+      peekEl.style.transform = `translate3d(${curPeekX.toFixed(2)}px, ${curPeekY.toFixed(2)}px, 0)`;
+      peekRaf = requestAnimationFrame(tickPeek);
+    };
+
+    const hidePeek = () => {
+      if (!peekVisible && !activePeekSlug) return;
+      peekVisible = false;
+      activePeekSlug = '';
+      peekEl.classList.remove('on');
+      cancelAnimationFrame(peekRaf);
+      peekRaf = 0;
+    };
+
+    const showPeekForButton = (btn, clientX, clientY) => {
+      if (mqCoarseOrNoHover.matches) {
+        hidePeek();
+        return;
+      }
+      const slug = btn.dataset.slug || '';
+      const proj = slug ? getProjectBySlug(slug) : null;
+      if (!proj || !peekMedia || !peekTag) {
+        hidePeek();
+        return;
+      }
+
+      if (slug !== activePeekSlug) {
+        activePeekSlug = slug;
+        peekMedia.innerHTML = renderCover(proj.cover, proj.title);
+        peekTag.textContent = proj.live ? '● Live' : proj.year;
+      }
+
+      const pos = clampPeekPos(clientX, clientY);
+      targetPeekX = pos.x;
+      targetPeekY = pos.y;
+
+      if (!peekVisible) {
+        curPeekX = pos.x;
+        curPeekY = pos.y;
+        peekEl.style.transform = `translate3d(${curPeekX.toFixed(2)}px, ${curPeekY.toFixed(2)}px, 0)`;
+        peekVisible = true;
+        peekEl.classList.add('on');
+        if (!peekRaf) {
+          peekRaf = requestAnimationFrame(tickPeek);
+        }
+      }
+    };
+
+    // Row year scramble controller with full cleanup
+    let rowScrambleObserver = null;
+    let rowScrambleCleanups = [];
+
+    const clearRowScramble = () => {
+      rowScrambleObserver?.disconnect();
+      rowScrambleObserver = null;
+      rowScrambleCleanups.forEach((fn) => fn());
+      rowScrambleCleanups = [];
+      listEl?.querySelectorAll('.y').forEach((yEl) => {
+        if (yEl._scrambleTimer) {
+          clearInterval(yEl._scrambleTimer);
+          yEl._scrambleTimer = 0;
+        }
       });
     };
+
+    const bindRowScramble = () => {
+      clearRowScramble();
+      if (!listEl || reduceMotion) return;
+
+      const buttons = Array.from(listEl.querySelectorAll('.item > button.row-toggle'));
+      if (!buttons.length) return;
+
+      buttons.forEach((btn) => {
+        const onMouseEnter = () => {
+          const yearEl = btn.querySelector('.y');
+          if (yearEl) scrambleYear(yearEl, btn.dataset.year || '2026');
+        };
+        btn.addEventListener('mouseenter', onMouseEnter);
+        rowScrambleCleanups.push(() => btn.removeEventListener('mouseenter', onMouseEnter));
+      });
+
+      if ('IntersectionObserver' in window) {
+        rowScrambleObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const btn = entry.target;
+              const yearEl = btn.querySelector('.y');
+              if (yearEl) scrambleYear(yearEl, btn.dataset.year || '2026');
+              rowScrambleObserver?.unobserve(btn);
+            });
+          },
+          { threshold: 0.35 }
+        );
+        buttons.forEach((btn) => rowScrambleObserver.observe(btn));
+      }
+    };
+
     bindRowScramble();
 
-    filterGroup?.addEventListener('click', (e) => {
+    const onListClick = (e) => {
+      const btn = e.target.closest('#list .item > button.row-toggle');
+      if (!btn || !listEl?.contains(btn)) return;
+
+      hidePeek();
+      const wasExpanded = btn.getAttribute('aria-expanded') === 'true';
+
+      listEl.querySelectorAll('.item > button.row-toggle').forEach((b) => {
+        b.setAttribute('aria-expanded', 'false');
+      });
+      listEl.querySelectorAll('.item > .detail').forEach((d) => {
+        d.hidden = true;
+      });
+
+      if (!wasExpanded) {
+        btn.setAttribute('aria-expanded', 'true');
+        const detailId = btn.getAttribute('aria-controls');
+        const detail = detailId
+          ? listEl.querySelector(`#${CSS.escape(detailId)}`)
+          : btn.nextElementSibling;
+        if (detail) detail.hidden = false;
+      }
+    };
+
+    const onListPointerMove = (e) => {
+      if (e.pointerType !== 'mouse' || mqCoarseOrNoHover.matches) {
+        hidePeek();
+        return;
+      }
+      if (e.target.closest('.detail')) {
+        hidePeek();
+        return;
+      }
+      const btn = e.target.closest('#list .item > button.row-toggle');
+      if (!btn || !listEl?.contains(btn)) {
+        hidePeek();
+        return;
+      }
+      showPeekForButton(btn, e.clientX, e.clientY);
+    };
+
+    const onListPointerLeave = () => {
+      hidePeek();
+    };
+
+    const onFilterClick = (e) => {
       const btn = e.target.closest('.filter-pill');
-      if (!btn || !projectList) return;
+      if (!btn || !listEl || !filterGroup) return;
       const category = btn.dataset.filter || 'All';
+
+      hidePeek();
+      clearRowScramble();
 
       filterGroup.querySelectorAll('.filter-pill').forEach((b) => {
         const isActive = b === btn;
@@ -1294,12 +1858,42 @@ export const renderHome = () => {
         b.setAttribute('aria-pressed', String(isActive));
       });
 
-      const filtered = category === 'All'
-        ? PROJECTS
-        : PROJECTS.filter((p) => p.categories.includes(category));
+      const filtered =
+        category === 'All'
+          ? PROJECTS
+          : PROJECTS.filter((p) => p.categories.includes(category));
 
-      projectList.innerHTML = renderProjectRows(filtered);
+      listEl.innerHTML = renderListRows(filtered);
       bindRowScramble();
+    };
+
+    const onWindowScrollPeek = () => hidePeek();
+    const onWindowBlurPeek = () => hidePeek();
+    const onVisibilityPeek = () => {
+      if (document.hidden) hidePeek();
+    };
+
+    listEl?.addEventListener('click', onListClick);
+    listEl?.addEventListener('pointermove', onListPointerMove);
+    listEl?.addEventListener('pointerleave', onListPointerLeave);
+    listEl?.addEventListener('pointercancel', onListPointerLeave);
+    filterGroup?.addEventListener('click', onFilterClick);
+    window.addEventListener('scroll', onWindowScrollPeek, { passive: true });
+    window.addEventListener('blur', onWindowBlurPeek);
+    document.addEventListener('visibilitychange', onVisibilityPeek);
+
+    cleanups.push(() => {
+      hidePeek();
+      clearRowScramble();
+      listEl?.removeEventListener('click', onListClick);
+      listEl?.removeEventListener('pointermove', onListPointerMove);
+      listEl?.removeEventListener('pointerleave', onListPointerLeave);
+      listEl?.removeEventListener('pointercancel', onListPointerLeave);
+      filterGroup?.removeEventListener('click', onFilterClick);
+      window.removeEventListener('scroll', onWindowScrollPeek);
+      window.removeEventListener('blur', onWindowBlurPeek);
+      document.removeEventListener('visibilitychange', onVisibilityPeek);
+      peekEl.remove();
     });
 
     return () => {
