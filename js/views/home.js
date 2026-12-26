@@ -2,7 +2,7 @@ import { PROFILE } from '../data/profile.js';
 import { CAPABILITIES } from '../data/capabilities.js';
 import { PROJECTS, PROJECT_CATEGORIES, countProjectsByCategory } from '../data/projects.js';
 import { LABS } from '../data/labs.js';
-import { glyph, renderGlyphInline, renderGlyphTitle, renderStamp, escapeHtml } from '../components/glyphs.js';
+import { glyph, renderHeroGlyph, renderGlyphInline, renderGlyphTitle, renderStamp, escapeHtml } from '../components/glyphs.js';
 import { renderCover, renderLabPreview } from '../components/visuals.js';
 
 const scrambleYear = (el, targetYear) => {
@@ -57,59 +57,71 @@ export const renderHome = () => {
   const repeatedDomains = [...PROFILE.domains, ...PROFILE.domains];
   const repeatedSkills = [...PROFILE.skillsStrip, ...PROFILE.skillsStrip];
 
+  const repeatedWaveMarkup = escapeHtml(PROFILE.waveText.repeat(3)).replaceAll(
+    '✳',
+    '<tspan class="wave-seps" fill="var(--signal)">✳</tspan>'
+  );
+
   const html = `
     <!-- 1. Hero -->
     <section class="hero">
       <div class="container">
-        <div class="hero__grid">
-          <div>
-            <p class="hero__eyebrow">
-              <span>${escapeHtml(PROFILE.name)}</span>
-              <span class="hero__eyebrow-role">${escapeHtml(PROFILE.role)}</span>
-            </p>
-            <h1 class="hero__title">
-              <span class="hero__title-line">Real <span style="white-space:nowrap">systems. ${renderGlyphInline('squareCircle', 'glyph-inline--sm')}</span></span>
-              <span class="hero__title-line">Real <span style="white-space:nowrap">products. ${renderGlyphInline('starburst', 'glyph-inline--sm')}</span></span>
-              <span class="hero__title-line">A real <span style="white-space:nowrap">builder. ${renderGlyphInline('clover', 'glyph-inline--sm')}</span></span>
+        <p class="intro">
+          <b>${escapeHtml(PROFILE.name)}</b>
+          <span class="muted">${escapeHtml(PROFILE.role)}</span>
+        </p>
+        <div class="hero-main">
+          <div class="hero-copy">
+            <h1 class="disp">
+              <span class="hero-line">Real systems. ${renderHeroGlyph('sqcirc')}</span>
+              <span class="hero-line ind">Real products. ${renderHeroGlyph('burst', { spin: true })}</span>
+              <span class="hero-line">A real <span class="rot" aria-hidden="true"><span class="rot-w">builder</span></span><span class="sr-only">builder, engineer, architect and developer</span><span class="sig">.</span> ${renderHeroGlyph('clover')}</span>
             </h1>
-            <p class="hero__lead">
-              Building real-time messaging platforms ${renderGlyphInline('cross', 'glyph-inline--text')}, distributed Kafka services ${renderGlyphInline('atom', 'glyph-inline--text')}, fintech APIs, and computer vision web apps.
+            <p class="say">
+              Building real-time messaging platforms ${renderHeroGlyph('cross', { spin: true })}, distributed Kafka services ${renderHeroGlyph('orbit', { spin: true })}, fintech APIs &amp; computer vision apps ${renderHeroGlyph('tri', { spin: true })}.
             </p>
-            <div class="hero__ctas">
-              <a href="#work" class="pill pill--signal">View selected work ${glyph('arrowRight')}</a>
-              <a href="/inquire" data-route class="pill pill--outline">Tell me about your project or role</a>
+            <div class="links">
+              <a href="#work" class="pill pill-lg pill-solid">
+                <span>View selected work</span>
+                <span class="pill__arrow" aria-hidden="true">${glyph('arrowNe')}</span>
+              </a>
+              <a href="/inquire" data-route class="pill pill-lg pill-line">Tell me about your project or role</a>
             </div>
-            <div class="hero__meta-strip">
-              <span class="status-pill"><span class="status-dot"></span>${escapeHtml(PROFILE.availability)}</span>
-              <span class="status-pill">${escapeHtml(PROFILE.location)}</span>
+            <div class="hero-cast">
+              <a href="/about" data-route class="cast-bubble hc-tip">
+                <span>About Saidur</span>
+                <span aria-hidden="true" style="width:15px;height:15px;display:inline-flex">${glyph('arrowNe')}</span>
+              </a>
+              <img class="hero-cast__img" src="/assets/hero_character.png" alt="3D illustration of Saidur Rahman building systems with a floating laptop" />
             </div>
           </div>
-          <div class="hero__visual">
-            <div class="hero__img-wrap">
-              <img class="hero__img" src="/assets/hero_character.png" alt="3D illustration of Saidur Rahman building systems with a floating laptop" />
+          <div class="hero-figure">
+            <div class="hero-figure__art">
+              <img class="hero-figure__img" src="/assets/hero_character.png" alt="3D illustration of Saidur Rahman building systems with a floating laptop" />
             </div>
-            <div class="hero__stamp">
-              ${renderStamp('AVAILABLE FOR WORK ✳ OPEN TO ROLES ✳ ', {
-                id: 'hero-stamp-path',
-                href: '/inquire',
-                icon: 'arrowNe',
-                label: 'Start a conversation with Saidur',
-              })}
-            </div>
+            ${renderStamp('AVAILABLE FOR WORK ✳ BANGLADESH GMT+6 ✳ ', {
+              id: 'hero-stamp-path',
+              href: '/inquire',
+              icon: 'arrowNe',
+              label: 'Start a conversation with Saidur',
+              variant: 'ring',
+              fullRing: true,
+            })}
           </div>
         </div>
       </div>
     </section>
 
     <!-- 2. Curved Wave Ribbon Ticker -->
-    <section class="wave-band x" aria-label="Core engineering disciplines">
+    <section class="wave x" aria-label="Core engineering disciplines">
       <svg viewBox="0 0 1440 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
           <path id="wave-ribbon-path" d="M -260 110 Q 100 35 460 110 T 1180 110 T 1900 110 T 2620 110" />
         </defs>
+        <path class="wave-guide" d="M -260 110 Q 100 35 460 110 T 1180 110 T 1900 110 T 2620 110" />
         <text>
           <textPath id="wave-textpath" href="#wave-ribbon-path" startOffset="0%">
-            ${escapeHtml(PROFILE.waveText.repeat(3))}
+            ${repeatedWaveMarkup}
           </textPath>
         </text>
       </svg>
@@ -408,9 +420,66 @@ export const renderHome = () => {
   const mount = (root) => {
     const cleanups = [];
 
+    // 0. Hero rotating word (.rot) with width lock to eliminate horizontal jitter
+    const rotEl = root.querySelector('.rot');
+    const rotWordEl = root.querySelector('.rot-w');
+    if (rotEl && rotWordEl && !reduceMotion) {
+      const words = ['builder', 'engineer', 'architect', 'developer'];
+      let wordIdx = 0;
+      let alive = true;
+      let innerTimer = 0;
+
+      const measureWordWidth = (text) => {
+        const probe = document.createElement('span');
+        probe.className = 'rot-w';
+        probe.style.position = 'absolute';
+        probe.style.visibility = 'hidden';
+        probe.style.pointerEvents = 'none';
+        probe.style.left = '-9999px';
+        probe.textContent = text;
+        rotEl.parentNode.appendChild(probe);
+        const w = probe.getBoundingClientRect().width;
+        probe.remove();
+        return `${w.toFixed(2)}px`;
+      };
+
+      const syncRotWidth = () => {
+        if (!alive) return;
+        rotEl.style.width = measureWordWidth(words[wordIdx]);
+      };
+
+      syncRotWidth();
+      document.fonts?.ready?.then(syncRotWidth);
+
+      const swapTimer = setInterval(() => {
+        wordIdx = (wordIdx + 1) % words.length;
+        const nextWord = words[wordIdx];
+        rotEl.style.width = measureWordWidth(nextWord);
+        rotWordEl.classList.add('is-out');
+
+        clearTimeout(innerTimer);
+        innerTimer = setTimeout(() => {
+          if (!alive) return;
+          rotWordEl.classList.remove('is-out');
+          rotWordEl.classList.add('is-in');
+          rotWordEl.textContent = nextWord;
+          void rotWordEl.offsetWidth;
+          rotWordEl.classList.remove('is-in');
+        }, 200);
+      }, 2600);
+
+      window.addEventListener('resize', syncRotWidth);
+      cleanups.push(() => {
+        alive = false;
+        clearInterval(swapTimer);
+        clearTimeout(innerTimer);
+        window.removeEventListener('resize', syncRotWidth);
+      });
+    }
+
     // 1. Curved wave ticker animation
     const wavePath = root.querySelector('#wave-textpath');
-    if (wavePath && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (wavePath && !reduceMotion) {
       let offset = 0;
       let rafId = 0;
       const tick = () => {

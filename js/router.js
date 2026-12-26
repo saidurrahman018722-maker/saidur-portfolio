@@ -54,6 +54,8 @@ export const mountRoute = (pathname, hash = '') => {
   const app = document.getElementById('app');
   if (!app) return;
 
+  document.documentElement.classList.remove('menu-open', 'face-open');
+
   if (typeof currentCleanup === 'function') {
     currentCleanup();
     currentCleanup = null;

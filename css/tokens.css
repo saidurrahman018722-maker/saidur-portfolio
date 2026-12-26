@@ -8,19 +8,17 @@
   /* Core palette */
   --bg: #10110f;
   --fg: #f2f0e8;
-  --signal: #c7ff3e;
-  --on-signal: #10110f;
   --tile-a: #1a1b18;
   --tile-b: #232420;
   --muted: #9b9d95;
   --muted-strong: #bdbeb6;
   --line: #2e2f2b;
-  --grid: color-mix(in srgb, var(--fg) 12%, transparent);
-
-  /* Inverted kinetic / marquee surface */
+  --signal: #c7ff3e;
+  --on-signal: #10110f;
   --inv-bg: #c7ff3e;
   --inv-fg: #10110f;
   --inv-muted: #4c5a26;
+  --grid: color-mix(in srgb, var(--fg) 12%, transparent);
 
   /* Dynamic statement theme variables */
   --kbg: var(--bg);
@@ -29,14 +27,19 @@
   --kmuted: var(--muted);
 
   /* Typography */
-  --font-display: 'General Sans', 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-text: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --display: 'General Sans', 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --text: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Backward-compatible font aliases */
+  --font-display: var(--display);
+  --font-text: var(--text);
+  --font-mono: var(--mono);
 
   /* Layout metrics */
   --max-w: 1440px;
   --rail: 12px;
-  --pad: 24px;
+  --pad: 28px;
   --header-h: 76px;
   --radius-sm: 12px;
   --radius-md: 20px;
@@ -52,7 +55,7 @@
 
   /* Z-index layers */
   --z-base: 1;
-  --z-rails: 20;
+  --z-rails: 0;
   --z-header: 60;
   --z-overlay: 90;
   --z-lightbox: 100;
@@ -77,7 +80,7 @@
 html {
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--font-text);
+  font-family: var(--text);
   font-size: 16px;
   scroll-behavior: smooth;
   overflow-x: clip;
@@ -85,14 +88,17 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
+html.menu-open,
+html.face-open {
+  overflow: hidden;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--font-text);
-  font-weight: 500;
-  line-height: 1.5;
+  font: 500 16px/1.5 var(--text);
   letter-spacing: -0.005em;
   overflow-x: clip;
 }

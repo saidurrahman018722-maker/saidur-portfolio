@@ -1,23 +1,29 @@
 /* Crisp inline geometric SVG glyphs matching jab.dev's visual grammar */
 
 const GLYPHS = {
-  spark: `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 1.5l3.6 10.9L30.5 16l-10.9 3.6L16 30.5l-3.6-10.9L1.5 16l10.9-3.6L16 1.5z" fill="currentColor"/></svg>`,
+  spark: `<svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M50 4L61.5 38.5L96 50L61.5 61.5L50 96L38.5 61.5L4 50L38.5 38.5Z" fill="currentColor"/></svg>`,
 
-  clover: `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="currentColor"/><circle cx="21" cy="11" r="6.5" fill="currentColor"/><circle cx="11" cy="21" r="6.5" fill="currentColor"/><circle cx="21" cy="21" r="6.5" fill="currentColor"/></svg>`,
+  clover: `<svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><circle cx="34" cy="34" r="21" fill="currentColor"/><circle cx="66" cy="34" r="21" fill="currentColor"/><circle cx="34" cy="66" r="21" fill="currentColor"/><circle cx="66" cy="66" r="21" fill="currentColor"/></svg>`,
 
-  starburst: `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 1l2.8 6.8 6.8-2.8-2.8 6.8L31 16l-8.2 4.2 2.8 6.8-6.8-2.8L16 31l-2.8-6.8-6.8 2.8 2.8-6.8L1 16l8.2-4.2-2.8-6.8 6.8 2.8L16 1z" fill="currentColor"/></svg>`,
+  starburst: `<svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M50 3L59 24L80 16L71 37L97 50L71 63L80 84L59 76L50 97L41 76L20 84L29 63L3 50L29 37L20 16L41 24Z" fill="currentColor"/></svg>`,
 
-  pinwheel: `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 2a14 14 0 0114 14H16V2zM30 16a14 14 0 01-14 14V16h14zM16 30A14 14 0 012 16h14v14zM2 16A14 14 0 0116 2v14H2z" fill="currentColor" opacity="0.22"/><path d="M16 2v14H5L16 2zm14 14H16V5l14 11zM16 30V16h11L16 30zM2 16h14v11L2 16z" fill="currentColor"/></svg>`,
+  pinwheel: `<svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M50 50 L50 12 A38 38 0 0 1 88 50Z" transform="rotate(0 50 50) translate(0 -10)" fill="currentColor"/><path d="M50 50 L50 12 A38 38 0 0 1 88 50Z" transform="rotate(90 50 50) translate(0 -10)" fill="currentColor"/><path d="M50 50 L50 12 A38 38 0 0 1 88 50Z" transform="rotate(180 50 50) translate(0 -10)" fill="currentColor"/><path d="M50 50 L50 12 A38 38 0 0 1 88 50Z" transform="rotate(270 50 50) translate(0 -10)" fill="currentColor"/></svg>`,
 
-  squareCircle: `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="6" fill="currentColor"/><circle cx="16" cy="16" r="8.5" fill="#10110f"/></svg>`,
+  squareCircle: `<svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M25 6H75A19 19 0 0 1 94 25V75A19 19 0 0 1 75 94H25A19 19 0 0 1 6 75V25A19 19 0 0 1 25 6Z M50 25A25 25 0 1 0 50 75A25 25 0 1 0 50 25Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/></svg>`,
 
-  circleSquare: `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="currentColor"/><rect x="10" y="10" width="12" height="12" rx="2" transform="rotate(14 16 16)" fill="#10110f"/></svg>`,
+  circleSquare: `<svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M50 6A44 44 0 1 0 50 94A44 44 0 1 0 50 6Z M36.2 27L73 36.2L63.8 73L27 63.8Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/></svg>`,
 
-  atom: `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="5.2" stroke="currentColor" stroke-width="2"/><ellipse cx="16" cy="16" rx="13" ry="5.2" transform="rotate(60 16 16)" stroke="currentColor" stroke-width="2"/><ellipse cx="16" cy="16" rx="13" ry="5.2" transform="rotate(120 16 16)" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="2.6" fill="currentColor"/></svg>`,
+  atom: `<svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="41" ry="16.5" stroke="currentColor" stroke-width="6.5"/><ellipse cx="50" cy="50" rx="41" ry="16.5" transform="rotate(60 50 50)" stroke="currentColor" stroke-width="6.5"/><ellipse cx="50" cy="50" rx="41" ry="16.5" transform="rotate(120 50 50)" stroke="currentColor" stroke-width="6.5"/><circle cx="50" cy="50" r="8.5" fill="currentColor"/></svg>`,
 
-  cross: `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M12.5 3h7v9.5H29v7h-9.5V29h-7v-9.5H3v-7h9.5V3z" fill="currentColor"/></svg>`,
+  cross: `<svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M30 2 H70 L62 30 L70 38 L98 30 V70 L70 62 L62 70 L70 98 H30 L38 70 L30 62 L2 70 V30 L30 38 L38 30Z" fill="currentColor"/></svg>`,
 
-  dotGrid: `<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="3.6" fill="currentColor"/><circle cx="16" cy="6" r="3.6" fill="currentColor"/><circle cx="26" cy="6" r="3.6" fill="currentColor"/><circle cx="6" cy="16" r="3.6" fill="currentColor"/><circle cx="16" cy="16" r="3.6" fill="currentColor"/><circle cx="26" cy="16" r="3.6" fill="currentColor"/><circle cx="6" cy="26" r="3.6" fill="currentColor"/><circle cx="16" cy="26" r="3.6" fill="currentColor"/><circle cx="26" cy="26" r="3.6" fill="currentColor"/></svg>`,
+  dotGrid: `<svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><circle cx="19" cy="19" r="11" fill="currentColor"/><circle cx="50" cy="19" r="11" fill="currentColor"/><circle cx="81" cy="19" r="11" fill="currentColor"/><circle cx="19" cy="50" r="11" fill="currentColor"/><circle cx="50" cy="50" r="11" fill="currentColor"/><circle cx="81" cy="50" r="11" fill="currentColor"/><circle cx="19" cy="81" r="11" fill="currentColor"/><circle cx="50" cy="81" r="11" fill="currentColor"/><circle cx="81" cy="81" r="11" fill="currentColor"/></svg>`,
+
+  tri: `<svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M50 9L92 84H8Z M50 48.5A12.5 12.5 0 1 0 50 73.5A12.5 12.5 0 1 0 50 48.5Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"/></svg>`,
+
+  orbit: `<svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><circle cx="50" cy="50" r="35" stroke="currentColor" stroke-width="7.5" stroke-dasharray="56 18"/><circle cx="50" cy="50" r="14" fill="currentColor"/><circle cx="81" cy="25" r="8" fill="currentColor"/></svg>`,
+
+  ast: `<svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M50 7V93M7 50H93M19.6 19.6L80.4 80.4M80.4 19.6L19.6 80.4" stroke="currentColor" stroke-width="11" stroke-linecap="round"/></svg>`,
 
   diamond: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l3.2 6.8L22 12l-6.8 3.2L12 22l-3.2-6.8L2 12l6.8-3.2L12 2z" fill="currentColor"/></svg>`,
 
@@ -56,10 +62,52 @@ const GLYPHS = {
   </svg>`,
 };
 
+const SYMBOL_MAP = {
+  burst: 'g-burst',
+  starburst: 'g-burst',
+  spark: 'g-spark',
+  clover: 'g-clover',
+  pinwheel: 'g-pinwheel',
+  sqcirc: 'g-sqcirc',
+  squareCircle: 'g-sqcirc',
+  circsq: 'g-circsq',
+  circleSquare: 'g-circsq',
+  atom: 'g-atom',
+  cross: 'g-cross',
+  dots: 'g-dots',
+  dotGrid: 'g-dots',
+  tri: 'g-tri',
+  orbit: 'g-orbit',
+  ast: 'g-ast',
+};
+
+export const SPIN_GLYPHS = new Set([
+  'burst',
+  'starburst',
+  'ast',
+  'rays',
+  'flower',
+  'pinwheel',
+  'tri',
+  'orbit',
+  'cross',
+  'spark',
+]);
+
 export const glyph = (name, className = '') => {
   const raw = GLYPHS[name] || GLYPHS.spark;
   if (!className) return raw;
-  return raw.replace('<svg ', `<svg class="${className}" `);
+  return raw.replace('<svg ', `<svg class="${escapeAttr(className)}" `);
+};
+
+/**
+ * Hero / Wave opt-in symbol <use> helper styled with .gl (lime fill + subtle stroke).
+ */
+export const renderHeroGlyph = (name, options = {}) => {
+  const { spin = false, extraClass = '' } = options;
+  const symbolId = SYMBOL_MAP[name] || 'g-spark';
+  const cls = ['gl', spin ? 'spin' : '', extraClass].filter(Boolean).join(' ');
+  return `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true"><use href="#${symbolId}" /></svg>`;
 };
 
 export const renderGlyphInline = (name, extraClass = '') =>
@@ -89,26 +137,40 @@ export const renderGlyphTitle = (parts, options = {}) => {
 };
 
 /**
- * Renders the rotating circular stamp badge used in hero & case study headers.
+ * Renders the rotating circular stamp badge used in hero (.ring + decagon .core)
+ * and case study headers (.stamp + .stamp__center).
  */
 export const renderStamp = (text, options = {}) => {
-  const { id = 'stamp-text', href = '#work', icon = 'arrowNe', label = 'View selected work' } = options;
+  const {
+    id = 'stamp-text',
+    href = '#work',
+    icon = 'arrowNe',
+    label = 'View selected work',
+    variant = 'stamp',
+    fullRing = false,
+  } = options;
   const isExternal = /^https?:\/\//.test(href);
   const attrs = isExternal
     ? `href="${escapeAttr(href)}" target="_blank" rel="noopener noreferrer"`
     : `href="${escapeAttr(href)}" data-route`;
 
+  const isRing = variant === 'ring' || fullRing;
+  const rootClass = isRing ? 'ring' : 'stamp';
+  const svgClass = isRing ? 'ring__svg' : 'stamp__ring';
+  const centerClass = isRing ? 'core' : 'stamp__center';
+  const textLenAttr = fullRing ? ' textLength="250" lengthAdjust="spacing"' : '';
+
   return `
-    <a class="stamp" ${attrs} aria-label="${escapeAttr(label)}">
-      <svg class="stamp__ring" viewBox="0 0 120 120" aria-hidden="true">
+    <a class="${rootClass}" ${attrs} aria-label="${escapeAttr(label)}">
+      <svg class="${svgClass}" viewBox="0 0 120 120" aria-hidden="true">
         <defs>
           <path id="${escapeAttr(id)}" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" />
         </defs>
-        <text fill="currentColor" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500" letter-spacing="1.8">
-          <textPath href="#${escapeAttr(id)}" startOffset="0%">${escapeHtml(text)}</textPath>
+        <text fill="currentColor" font-family="IBM Plex Mono, monospace" font-size="${isRing ? '8.4' : '9.5'}" font-weight="500" letter-spacing="${isRing ? '1.35' : '1.8'}">
+          <textPath href="#${escapeAttr(id)}" startOffset="0%"${textLenAttr}>${escapeHtml(text)}</textPath>
         </text>
       </svg>
-      <span class="stamp__center">${glyph(icon)}</span>
+      <span class="${centerClass}">${glyph(icon)}</span>
     </a>
   `;
 };
@@ -122,3 +184,4 @@ export const escapeHtml = (str = '') =>
     .replaceAll("'", '&#39;');
 
 export const escapeAttr = escapeHtml;
+

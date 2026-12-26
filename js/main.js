@@ -2,12 +2,41 @@ import { mountHeader } from './components/header.js';
 import { mountFooter } from './components/footer.js';
 import { mountRoute, navigateTo } from './router.js';
 
+const dismissInitialLoader = () => {
+  const loader = document.getElementById('site-loader');
+  if (!loader) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) {
+    loader.classList.add('leave');
+    loader.style.display = 'none';
+    return;
+  }
+
+  let dismissed = false;
+  const finish = () => {
+    if (dismissed) return;
+    dismissed = true;
+    loader.classList.add('leave');
+  };
+
+  const minWait = new Promise((resolve) => setTimeout(resolve, 360));
+  const fontsWait = document.fonts?.ready
+    ? Promise.race([document.fonts.ready, new Promise((resolve) => setTimeout(resolve, 420))])
+    : Promise.resolve();
+
+  Promise.all([minWait, fontsWait]).then(() => {
+    requestAnimationFrame(finish);
+  });
+};
+
 const init = () => {
   const { closeMenu, closeAvatar } = mountHeader();
   mountFooter();
 
   // Initial route render
   mountRoute(window.location.pathname, window.location.hash);
+  dismissInitialLoader();
 
   // Intercept internal SPA links globally
   document.addEventListener('click', (e) => {
